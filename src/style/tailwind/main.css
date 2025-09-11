@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+.heading-2 {
+  @apply text-2xl text-[#171717] font-medium;
+}
+
+.paragraph-1 {
+  @apply text-base text-[#909399];
+}
