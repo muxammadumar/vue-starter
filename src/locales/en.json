@@ -1,0 +1,62 @@
+{
+  "login": {
+    "title": "Login"
+  },
+  "idleLock": {
+    "title": "Session locked.",
+    "description": "Enter your password to continue"
+  },
+  "forgotPassword": {
+    "title": "Password recovery",
+    "description": "If such an account exists, we will send an email with instructions"
+  },
+  "linkVerification": {
+    "title": "Please confirm",
+    "description": "Just click on the temporary link to reset your password that we sent to your email. If you did not receive it right away, please check your spam folder."
+  },
+  "form": {
+    "email": {
+      "label": "Email",
+      "placeholder": "Enter email",
+      "required": "Please enter email",
+      "invalid": "Invalid email address"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "• • • • • • • • • • ",
+      "required": "Please enter password",
+      "invalid": "Invalid password",
+      "confirmationLabel": "Repeat password",
+      "minLen": "Password must be at least 8 characters long",
+      "characters": "Contains both lowercase (a–z) and uppercase (A–Z) letters",
+      "digit": "Contains at least one digit (0–9) or symbol",
+      "match": "Passwords match"
+    },
+    "rememberMe": {
+      "label": "Remember me"
+    }
+  },
+  "link": {
+    "forgotPassword": "Forgot password?",
+    "resend": "Resend link"
+  },
+  "button": {
+    "login": "Login",
+    "unblock": "Unlock",
+    "next": "Next",
+    "gmail": "Open Gmail",
+    "outlook": "Open Outlook"
+  },
+  "error": {
+    "accountBlocked": "Account is blocked. Contact the administrator",
+    "accountDeactivates": "This account has been deactivated",
+    "accountUnavailable": "Account unavailable",
+    "repetitionBlock": "You entered incorrect data 5 times in a row. Temporary block for 30 minutes"
+  },
+  "warning": {
+    "linkExpired": "Warning: The link is valid for 15 minutes"
+  },
+  "changePassword": {
+    "title": "Create password"
+  }
+}

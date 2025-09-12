@@ -1,0 +1,62 @@
+{
+  "login": {
+    "title": "Tizimga kirish"
+  },
+  "idleLock": {
+    "title": "Sessiya bloklandi.",
+    "description": "Davom etish uchun parolni kiriting"
+  },
+  "forgotPassword": {
+    "title": "Parolni tiklash",
+    "description": "Agar bunday akkaunt mavjud bo‘lsa, biz sizga ko‘rsatmalar bilan xat yuboramiz"
+  },
+  "linkVerification": {
+    "title": "Iltimos, tasdiqlang",
+    "description": "Biz elektron pochtangizga yuborgan vaqtinchalik havolaga bosish orqali parolni tiklashingiz mumkin. Agar uni darhol olmagan bo‘lsangiz, spam papkasini tekshiring."
+  },
+  "form": {
+    "email": {
+      "label": "Email",
+      "placeholder": "Email kiriting",
+      "required": "Iltimos, email kiriting",
+      "invalid": "Email manzili noto‘g‘ri kiritilgan"
+    },
+    "password": {
+      "label": "Parol",
+      "placeholder": "• • • • • • • • • • ",
+      "required": "Iltimos, parol kiriting",
+      "invalid": "Parol noto‘g‘ri kiritilgan",
+      "confirmationLabel": "Parolni qayta kiriting",
+      "minLen": "Parol kamida 8 ta belgidan iborat bo‘lishi kerak",
+      "characters": "Kichik (a–z) va katta (A–Z) harflarni o‘z ichiga olishi kerak",
+      "digit": "Hech bo‘lmaganda bitta raqam (0–9) yoki belgi bo‘lishi kerak",
+      "match": "Parollar mos keladi"
+    },
+    "rememberMe": {
+      "label": "Eslab qolish"
+    }
+  },
+  "link": {
+    "forgotPassword": "Parolni unutdingizmi?",
+    "resend": "Havolani qayta yuborish"
+  },
+  "button": {
+    "login": "Kirish",
+    "unblock": "Blokdan chiqarish",
+    "next": "Keyingi",
+    "gmail": "Gmailni ochish",
+    "outlook": "Outlookni ochish"
+  },
+  "error": {
+    "accountBlocked": "Akkaunt bloklangan. Administratorga murojaat qiling",
+    "accountDeactivates": "Bu akkaunt o‘chirib tashlangan",
+    "accountUnavailable": "Akkaunt mavjud emas",
+    "repetitionBlock": "Siz noto‘g‘ri ma’lumotni ketma-ket 5 marta kiritdingiz. 30 daqiqalik vaqtinchalik blok"
+  },
+  "warning": {
+    "linkExpired": "Ogohlantirish: Havola 15 daqiqa davomida amal qiladi"
+  },
+  "changePassword": {
+    "title": "Parol yaratish"
+  }
+}
