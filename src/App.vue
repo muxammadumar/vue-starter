@@ -1,8 +1,12 @@
 <script setup lang="ts"></script>
 
 <template>
-  <h1 class="text-3xl font-bold underline">Hello world!</h1>
-  <el-button>I am ElButton</el-button>
+  <el-config-provider
+    :size="'large'"
+    :form="{
+      labelPosition: 'top',
+    }"
+  >
+    <router-view />
+  </el-config-provider>
 </template>
-
-<style></style>

@@ -1,9 +1,8 @@
-export interface LoginRequest {
-  email: string
-  password: string
-}
-
-export interface AuthUser {
+// export interface ILoginRequest {
+//   email: string
+//   password: string
+// }
+export interface IUser {
   id: string
   email: string
   role: UserRole

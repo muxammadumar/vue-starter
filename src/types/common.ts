@@ -12,3 +12,5 @@ export interface PaginatedResponse<T> {
 }
 
 export type Status = 'active' | 'inactive' | 'pending'
+
+export type Language = 'en' | 'ru' | 'uz'

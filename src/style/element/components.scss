@@ -1,0 +1,51 @@
+// container
+
+.el-container {
+  height: 100vh;
+}
+
+// header
+
+.el-header {
+  height: fit-content;
+  padding: 0;
+}
+
+// form-item
+
+.el-form-item {
+  &--large {
+    margin-bottom: 1rem;
+  }
+}
+
+// select
+.el-select__popper {
+  box-shadow: none !important;
+  border-radius: 10px;
+  .el-select-dropdown {
+    .el-select-dropdown__list {
+      padding: 8px 8px;
+      box-shadow: none;
+      .el-select-dropdown__item {
+        padding: 0 8px;
+        border-radius: 8px;
+      }
+    }
+  }
+  .el-popper__arrow {
+    display: none;
+  }
+}
+// button
+
+.el-button {
+  &.square {
+    padding: 12px 12px;
+  }
+}
+
+// bullet list
+.el-bullet_list {
+  list-style-type: disc;
+}
