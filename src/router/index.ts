@@ -6,10 +6,10 @@ import {
 
 import AuthLayout from "@/layout/auth.vue";
 
-import LoginView from "@/views/auth/login.vue";
-import IdleLockView from "@/views/auth/idle-lock.vue";
-import ForgotPasswordView from "@/views/auth/forgot-password.vue";
-import ChangePasswordView from "@/views/auth/change-password.vue";
+import LoginView from "@/views/auth/Login.vue";
+import IdleLockView from "@/views/auth/IdleLock.vue";
+import ForgotPasswordView from "@/views/auth/ForgotPassword.vue";
+import ChangePasswordView from "@/views/auth/ChangePassword.vue";
 
 const routes: RouteRecordRaw[] = [
   {

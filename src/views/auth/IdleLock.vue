@@ -1,7 +1,7 @@
 <template>
   <div class="bg-white p-6 rounded-xl w-[480px]">
-    <h2 class="heading-2 mb-2 text-center">{{ t("idleLock.title") }}</h2>
-    <p class="paragraph-1 mb-4 text-center">{{ t("idleLock.description") }}</p>
+    <h2 class="heading-2 mb-2 text-center">{{ $t("idleLock.title") }}</h2>
+    <p class="paragraph-1 mb-4 text-center">{{ $t("idleLock.description") }}</p>
     <!-- <el-alert
       :title="t('error.accountBlocked')"
       type="error"
@@ -10,20 +10,20 @@
       :closable="false"
     /> -->
     <el-form :model="form" :rules="rules" :label-position="'top'">
-      <el-form-item prop="email" :label="t('form.email.label')">
+      <el-form-item prop="email" :label="$t('form.email.label')">
         <el-input
           v-model="form.email"
-          :placeholder="t('form.email.placeholder')"
+          :placeholder="$t('form.email.placeholder')"
         />
       </el-form-item>
       <el-form-item
         prop="password"
-        :label="t('form.password.label')"
+        :label="$t('form.password.label')"
         class="mb-4"
       >
         <el-input
           v-model="form.password"
-          :placeholder="t('form.password.placeholder')"
+          :placeholder="$t('form.password.placeholder')"
           type="password"
           :show-password="true"
         />
@@ -36,7 +36,7 @@
         :to="{ name: 'forgotPasswordView' }"
         class="w-full block text-center"
       >
-        <el-link>{{ t("link.forgotPassword") }}</el-link>
+        <el-link>{{ $t("link.forgotPassword") }}</el-link>
       </router-link>
     </el-form>
   </div>
@@ -44,12 +44,12 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import type { ILoginRequest } from "@/types";
+import type { ILoginPayload } from "@/types";
 import { ref } from "vue";
 
 const { t } = useI18n();
 
-const form = ref<ILoginRequest>({
+const form = ref<ILoginPayload>({
   email: "",
   password: "",
 });

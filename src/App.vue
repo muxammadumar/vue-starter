@@ -1,12 +1,20 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ElConfigProvider } from "element-plus";
+import en from "element-plus/es/locale/lang/en";
+import ru from "element-plus/es/locale/lang/ru";
+
+import { useLocale } from "@/composables/useLocale";
+
+const { locale } = useLocale();
+
+const epLocales: Record<string, any> = {
+  en,
+  ru,
+};
+</script>
 
 <template>
-  <el-config-provider
-    :size="'large'"
-    :form="{
-      labelPosition: 'top',
-    }"
-  >
+  <el-config-provider size="large" :locale="epLocales[locale] || en">
     <router-view />
   </el-config-provider>
 </template>
