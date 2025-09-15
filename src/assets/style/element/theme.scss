@@ -47,6 +47,12 @@ body {
   --el-border-radius-base: 10px;
   --el-border-radius-small: 2px;
   // Component specific tweaks
+
+  --el-menu-active-color: var(--el-color-primary);
+  --el-menu-hover-text-color: var(--el-color-primary);
+  --el-menu-hover-bg-color: var(--el-color-primary-light-9);
+  --el-menu-text-color: #5c5c5c;
+  --el-menu-base-level-padding: 12px
 }
 
 // Dark mode support (optional)
