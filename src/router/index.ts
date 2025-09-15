@@ -5,11 +5,14 @@ import {
 } from "vue-router";
 
 import AuthLayout from "@/layout/auth.vue";
+import DefaultLayout from "@/layout/default.vue";
 
 import LoginView from "@/views/auth/Login.vue";
 import IdleLockView from "@/views/auth/IdleLock.vue";
 import ForgotPasswordView from "@/views/auth/ForgotPassword.vue";
 import ChangePasswordView from "@/views/auth/ChangePassword.vue";
+
+import HomeView from "@/views/support/Home.vue";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -39,6 +42,18 @@ const routes: RouteRecordRaw[] = [
       },
     ],
   },
+  {
+    path: "/",
+    name: "defaultLayout",
+    component: DefaultLayout,
+    children: [
+      {
+        path: "/",
+        name: "homeView",
+        component: HomeView,
+      },
+    ],
+  }
 ];
 
 const router = createRouter({
