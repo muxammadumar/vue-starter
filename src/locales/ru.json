@@ -14,6 +14,64 @@
     "title": "Пожалуйста подтвердите",
     "description": "Просто нажмите на временную ссылку для восстановления пароля, которую мы отправили на ваш электронный адрес. Если вы не получили ее сразу, пожалуйста, проверьте папку со спамом. "
   },
+  "changePassword": {
+    "title": "Создание пароля"
+  },
+  "appeals": {
+    "title": "Обращения",
+    "new": "Новые",
+    "inProgress": "В процессе",
+    "closed": "Закрытые",
+    "empty": "На данный момент обращений в поддержку нет",
+    "ticket": "Тикет",
+    "unassigned": "Агент не назначен",
+    "columnEmpty": "На данный момент в этой колонке нет обращений"
+  },
+  "appeal": {
+    "back": "К обращениям",
+    "ticket": "Тикет",
+    "status": "Статус тикета",
+    "agent": "Агент",
+    "priority": "Приоритет",
+    "tags": "Теги",
+    "device": "Устройство",
+    "language": "Язык приложения",
+    "createdAt": "Создано",
+    "notAssigned": "Не назначено",
+    "statuses": {
+      "new": "Новые",
+      "inProgress": "В процессе",
+      "closed": "Закрытые"
+    },
+    "tabs": {
+      "information": "Информация",
+      "appealHistory": "История обращений",
+      "medCard": "Мед. карта",
+      "activities": "Действия в приложении"
+    },
+    "priorities": {
+      "urgent": "Срочный",
+      "high": "Высокий",
+      "normal": "Нормальный",
+      "low": "Низкий"
+    },
+    "activities": {
+      "archived": "Тикет переместился в историю",
+      "rated": "Работа тикета была оценена пользователем",
+      "closed": "Тикет закрыт",
+      "closed_auto": "Тикет закрыт поистечению времени",
+      "tags_removed": "Агент <span style='color:#E93544'>{name}</span> удалил теги:",
+      "tags_added": "Агент <span style='color:#E93544'>{name}</span> добавил теги:",
+      "priority_changed": "Агент <span style='color:#E93544'>{name}</span> изменил приоритет на <span style='color:#E93544'>{priority}</span>",
+      "assigned_admin": "Тикет вручную назначен админом на агента - <span style='color:#E93544'>{name}</span>",
+      "taken_over": "Тикет принудительно забран другим агентом - <span style='color:#E93544'>{name}</span>",
+      "transferred": "Тикет передан другому агенту - <span style='color:#E93544'>{name}</span>",
+      "unassigned": "Тикет снят с агента - <span style='color:#E93544'>{name}</span>",
+      "status_changed": "Статус тикета изменен на -  <span style='color:#E93544'>{status}</span>",
+      "assigned": "Тикет назначен агенту <span style='color:#E93544'>{name}</span>",
+      "created": "Обращение поступило от пользователя <span style='color:#E93544'>{client}</span>"
+    }
+  },
   "menu": {
     "dashboard": "Дашборд",
     "reviews": "Обращения",
@@ -43,11 +101,25 @@
       "label": "Запомнить меня"
     }
   },
+  "filter": {
+    "status": {
+      "newest": "Самые новые",
+      "oldest": "Самые старые",
+      "byPriority": "По приоритету"
+    },
+    "agent": {
+      "all": "Все"
+    },
+    "search": {
+      "placeholder": "Поиск"
+    }
+  },
   "link": {
     "forgotPassword": "Забыли пароль?",
     "resend": "Переотправить ссылку"
   },
   "button": {
+    "assignToMe": "Взять в работу",
     "login": "Войти",
     "unblock": "Разблокировать",
     "next": "Далее",
@@ -63,7 +135,17 @@
   "warning": {
     "linkExpired": "Предупреждение: Cсылка действует 15 минут"
   },
-  "changePassword": {
-    "title": "Создание пароля"
+  "user": {
+    "user": "Пользователь",
+    "birthDate": "Дата рождения",
+    "gender": "Пол",
+    "phoneNumber": "Номер телефона",
+    "male": "Мужчина",
+    "female": "Женщина"
+  },
+  "date": {
+    "year": "лет",
+    "today": "Сегодня",
+    "yesterday": "Вчера"
   }
 }

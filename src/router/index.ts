@@ -12,7 +12,8 @@ import IdleLockView from "@/views/auth/IdleLock.vue";
 import ForgotPasswordView from "@/views/auth/ForgotPassword.vue";
 import ChangePasswordView from "@/views/auth/ChangePassword.vue";
 
-import HomeView from "@/views/support/Home.vue";
+import AppealsList from "@/views/support/appeal/List.vue";
+import AppealSingle from "@/views/support/appeal/Single.vue";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -49,11 +50,16 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         path: "/",
-        name: "homeView",
-        component: HomeView,
+        name: "AppealsList",
+        component: AppealsList,
+      },
+      {
+        path: "/appeal/:appealId",
+        name: "AppealSingle",
+        component: AppealSingle,
       },
     ],
-  }
+  },
 ];
 
 const router = createRouter({

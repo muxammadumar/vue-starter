@@ -7,6 +7,7 @@ export interface IUser {
   id: string;
   email: string;
   role: UserRole;
+  avatar: string;
 }
 
 export interface ILoginResponse {
