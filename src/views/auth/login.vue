@@ -53,12 +53,10 @@
 import { useI18n } from "vue-i18n";
 import { ref } from "vue";
 import { ElMessage } from "element-plus";
-import { useRouter } from "vue-router";
 import { useAuthStore } from "@/store/auth";
 import type { ILoginPayload } from "@/types";
 
 const { t } = useI18n();
-const router = useRouter();
 const authStore = useAuthStore();
 
 const formRef = ref();
@@ -86,8 +84,6 @@ const handleLogin = async () => {
     try {
       loading.value = true;
       await authStore.login(form.value);
-
-      router.push({ path: "/" });
     } catch (err: any) {
       ElMessage.error(err?.response?.data?.message);
     } finally {

@@ -19,8 +19,8 @@
       :animation="200"
       chosen-class="drag-chosen"
       :swapThreshold="0.65"
+      :fallbackOnBody="true"
     >
-      <!-- :fallbackOnBody="true" -->
       <template #item="{ element }">
         <Item :appeal="element" />
       </template>

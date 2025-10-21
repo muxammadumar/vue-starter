@@ -12,8 +12,14 @@ import IdleLockView from "@/views/auth/IdleLock.vue";
 import ForgotPasswordView from "@/views/auth/ForgotPassword.vue";
 import ChangePasswordView from "@/views/auth/ChangePassword.vue";
 
+import Dashboard from "@/views/Dashboard.vue";
+
 import AppealsList from "@/views/support/appeal/List.vue";
 import AppealSingle from "@/views/support/appeal/Single.vue";
+
+import ConsultationList from "@/views/Consultation.vue";
+
+import MedicalContentList from "@/views/MedicalContent.vue";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -50,13 +56,33 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         path: "/",
-        name: "AppealsList",
-        component: AppealsList,
+        name: "Dashboard",
+        component: Dashboard,
+        meta: { activeMenu: "Dashboard" },
       },
       {
-        path: "/appeal/:appealId",
+        path: "/appeals",
+        name: "AppealsList",
+        component: AppealsList,
+        meta: { activeMenu: "AppealsList" },
+      },
+      {
+        path: "/appeals/:appealId",
         name: "AppealSingle",
         component: AppealSingle,
+        meta: { activeMenu: "AppealsList" },
+      },
+      {
+        path: "/consultations",
+        name: "ConsultationList",
+        component: ConsultationList,
+        meta: { activeMenu: "ConsultationList" },
+      },
+      {
+        path: "/medical-content",
+        name: "MedicalContentList",
+        component: MedicalContentList,
+        meta: { activeMenu: "MedicalContentList" },
       },
     ],
   },

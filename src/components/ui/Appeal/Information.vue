@@ -70,6 +70,7 @@
                   :style="`background-color: ${option.color}`"
                 >
                   {{ option.label }}
+                  <Icon name="local-close"  />
                 </div>
 
                 <el-tooltip

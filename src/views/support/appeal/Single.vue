@@ -10,50 +10,78 @@
       </router-link>
     </div>
     <div class="flex-1 flex gap-4 overflow-hidden">
-      <div class="w-2/3 bg-white rounded-2xl !p-4 overflow-auto">
+      <div
+        class="flex flex-col w-2/3 bg-white rounded-2xl !p-4 overflow-hidden"
+      >
         <h3 class="text-xl mb-5">{{ $t("appeal.ticket") }} #1234</h3>
-        <el-tabs v-model="activeTab">
-          <el-tab-pane name="information">
+        <el-tabs class="grow overflow-hidden" v-model="activeTab">
+          <el-tab-pane class="overflow-hidden h-full" name="information">
             <template #label>
               <span class="custom-tabs-label">
                 <span>{{ $t("appeal.tabs.information") }}</span>
               </span>
             </template>
-            <Information />
+            <Information class="overflow-auto h-full" />
           </el-tab-pane>
-          <el-tab-pane name="appealHistory">
+          <el-tab-pane class="overflow-hidden h-full" name="appealHistory">
             <template #label>
               <span class="custom-tabs-label">
                 <span>{{ $t("appeal.tabs.appealHistory") }}</span>
-              </span> </template
-            >Config</el-tab-pane
-          >
-          <el-tab-pane name="medCard">
+              </span>
+            </template>
+            <History class="overflow-auto h-full" />
+          </el-tab-pane>
+          <el-tab-pane class="overflow-hidden h-full" name="medCard">
             <template #label>
               <span class="custom-tabs-label">
                 <span>{{ $t("appeal.tabs.medCard") }}</span>
               </span>
             </template>
+            <MedCard class="overflow-auto h-full" />
           </el-tab-pane>
-          <el-tab-pane name="activities">
+          <el-tab-pane class="overflow-hidden h-full" name="activities">
             <template #label>
               <span class="custom-tabs-label">
                 <span>{{ $t("appeal.tabs.activities") }}</span>
               </span>
             </template>
+            <Activities class="overflow-auto h-full" />
           </el-tab-pane>
         </el-tabs>
       </div>
-      <Chat class="max-w-1/3" />
+      <Chat class="max-w-1/3" hideRating />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import Icon from "@/components/ui/Icon.vue";
-import Chat from "@/components/ui/Appeal/Chat.vue";
 
-import { ref } from "vue";
+import Chat from "@/components/ui/Appeal/Chat/index.vue";
+import History from "@/components/ui/Appeal/History/index.vue";
+import MedCard from "@/components/ui/Appeal/MedCard.vue";
+import Activities from "@/components/ui/Appeal/Activities/index.vue";
 
-const activeTab = ref("information");
+import { ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
+
+const route = useRoute();
+const router = useRouter();
+
+const activeTab = ref((route.query.tab as string) || "information");
+
+watch(activeTab, (newTab) => {
+  router.replace({
+    query: { ...route.query, tab: newTab },
+  });
+});
+
+watch(
+  () => route.query.tab,
+  (newTab) => {
+    if (newTab && newTab !== activeTab.value) {
+      activeTab.value = newTab as string;
+    }
+  }
+);
 </script>
