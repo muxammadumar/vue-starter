@@ -9,7 +9,7 @@ import { ElMessage } from "element-plus";
 import { useAuthStore } from "@/store/auth";
 
 const api: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "https://api.example.com",
+  baseURL: import.meta.env.VITE_BASE_API || "https://api.example.com",
   timeout: 10000,
   headers: {
     "Content-Type": "application/json",

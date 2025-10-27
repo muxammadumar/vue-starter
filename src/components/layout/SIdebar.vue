@@ -14,7 +14,7 @@
       >
         <div class="grow">
           <router-link
-            v-for="item in menu"
+            v-for="item in menu.slice(0, menu.length - 1)"
             :key="item.name"
             :to="{ name: item.name }"
           >
@@ -26,12 +26,16 @@
             </el-menu-item>
           </router-link>
         </div>
-        <el-menu-item index="5">
-          <Icon name="local-settings" size="20" class="mr-2" />
-          <template #title
-            ><p class="paragraph-2">{{ $t("menu.settings") }}</p></template
-          >
-        </el-menu-item>
+        <router-link :to="{ name: menu[menu.length - 1].name }">
+          <el-menu-item :index="menu[menu.length - 1].name">
+            <Icon :name="menu[menu.length - 1].icon" size="20" class="mr-2" />
+            <template #title
+              ><p class="paragraph-2">
+                {{ menu[menu.length - 1].title }}
+              </p></template
+            >
+          </el-menu-item>
+        </router-link>
       </el-menu>
     </div>
     <div class="p-6 flex items-center gap-3">
@@ -51,7 +55,7 @@
 <script setup lang="ts">
 import Icon from "@/components/ui/Icon.vue";
 import { useI18n } from "vue-i18n";
-import { ref, computed } from "vue";
+import { computed } from "vue";
 import { useRoute } from "vue-router";
 
 const { t } = useI18n();
@@ -59,7 +63,7 @@ const { t } = useI18n();
 const route = useRoute();
 const activeName = computed(() => route.meta.activeMenu);
 
-const menu = ref([
+const menu = computed(() => [
   {
     title: t("menu.dashboard"),
     icon: "local-grid",
@@ -79,6 +83,11 @@ const menu = ref([
     title: t("menu.medicalContent"),
     icon: "local-folders",
     name: "MedicalContentList",
+  },
+  {
+    title: t("menu.settings"),
+    icon: "local-settings",
+    name: "Settings",
   },
 ]);
 </script>

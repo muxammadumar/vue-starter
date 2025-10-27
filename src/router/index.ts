@@ -21,6 +21,8 @@ import ConsultationList from "@/views/Consultation.vue";
 
 import MedicalContentList from "@/views/MedicalContent.vue";
 
+import Settings from "@/views/Settings.vue";
+
 const routes: RouteRecordRaw[] = [
   {
     path: "/auth",
@@ -29,22 +31,22 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         path: "login",
-        name: "loginView",
+        name: "Login",
         component: LoginView,
       },
       {
         path: "idle-lock",
-        name: "idleLockView",
+        name: "IdleLock",
         component: IdleLockView,
       },
       {
         path: "forgot-password",
-        name: "forgotPasswordView",
+        name: "ForgotPassword",
         component: ForgotPasswordView,
       },
       {
         path: "change-password",
-        name: "changePasswordView",
+        name: "ChangePassword",
         component: ChangePasswordView,
       },
     ],
@@ -83,6 +85,12 @@ const routes: RouteRecordRaw[] = [
         name: "MedicalContentList",
         component: MedicalContentList,
         meta: { activeMenu: "MedicalContentList" },
+      },
+      {
+        path: "/settings",
+        name: "Settings",
+        component: Settings,
+        meta: { activeMenu: "Settings" },
       },
     ],
   },

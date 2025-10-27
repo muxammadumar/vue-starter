@@ -2,6 +2,15 @@
   <div class="bg-white p-6 rounded-xl w-[480px]">
     <h2 class="heading-2 mb-4 text-center">{{ $t("login.title") }}</h2>
 
+    <el-alert
+      v-if="error"
+      :title="t(`error.${error}`)"
+      type="error"
+      show-icon
+      class="!mb-4"
+      :closable="false"
+    />
+
     <el-form
       ref="formRef"
       :model="form"
@@ -40,7 +49,7 @@
       </el-button>
 
       <router-link
-        :to="{ name: 'forgotPasswordView' }"
+        :to="{ name: 'ForgotPassword' }"
         class="w-full block text-center"
       >
         <el-link>{{ $t("link.forgotPassword") }}</el-link>
@@ -52,7 +61,6 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { ref } from "vue";
-import { ElMessage } from "element-plus";
 import { useAuthStore } from "@/store/auth";
 import type { ILoginPayload } from "@/types";
 
@@ -61,9 +69,11 @@ const authStore = useAuthStore();
 
 const formRef = ref();
 const form = ref<ILoginPayload>({
-  email: "",
-  password: "",
+  email: "musajonov.me@gmail.com",
+  password: "password",
 });
+
+const error = ref<string | null>(null);
 
 const loading = ref(false);
 
@@ -85,7 +95,9 @@ const handleLogin = async () => {
       loading.value = true;
       await authStore.login(form.value);
     } catch (err: any) {
-      ElMessage.error(err?.response?.data?.message);
+      if (err.response?.data?.message) {
+        error.value = err.response?.data?.message;
+      }
     } finally {
       loading.value = false;
     }

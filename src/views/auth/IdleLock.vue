@@ -33,7 +33,7 @@
         t("button.unblock")
       }}</el-button>
       <router-link
-        :to="{ name: 'forgotPasswordView' }"
+        :to="{ name: 'ForgotPassword' }"
         class="w-full block text-center"
       >
         <el-link>{{ $t("link.forgotPassword") }}</el-link>

@@ -50,7 +50,7 @@
   "error": {
     "accountBlocked": "Akkaunt bloklangan. Administratorga murojaat qiling",
     "accountDeactivates": "Bu akkaunt o‘chirib tashlangan",
-    "accountUnavailable": "Akkaunt mavjud emas",
+    "ADMIN_NOT_FOUND": "Akkaunt mavjud emas",
     "repetitionBlock": "Siz noto‘g‘ri ma’lumotni ketma-ket 5 marta kiritdingiz. 30 daqiqalik vaqtinchalik blok"
   },
   "warning": {

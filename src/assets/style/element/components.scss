@@ -236,3 +236,30 @@
     }
   }
 }
+
+// el-radio
+.el-radio-group {
+  &.custom-radio {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+    .el-radio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-direction: row-reverse;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      .el-radio__inner {
+        width: 14px;
+        height: 14px;
+        &::after {
+          width: 8px;
+          height: 8px;
+        }
+      }
+    }
+  }
+}
