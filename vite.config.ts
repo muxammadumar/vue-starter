@@ -13,7 +13,9 @@ export default defineConfig({
     tailwindcss(),
     AutoImport({ resolvers: [ElementPlusResolver()] }),
     Components({ resolvers: [ElementPlusResolver()] }),
-    svgLoader()
+    svgLoader({
+      svgo: true,
+    })
   ],
   resolve: {
     alias: {

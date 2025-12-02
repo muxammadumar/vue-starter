@@ -7,9 +7,10 @@ import axios, {
 import Cookies from "js-cookie";
 import { ElMessage } from "element-plus";
 import { useAuthStore } from "@/store/auth";
+import { useSettingsStore } from "@/store/settings";
 
 const api: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "https://api.example.com",
+  baseURL: import.meta.env.VITE_BASE_API || "https://api.example.com",
   timeout: 10000,
   headers: {
     "Content-Type": "application/json",
@@ -19,11 +20,15 @@ const api: AxiosInstance = axios.create({
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
     const authStore = useAuthStore();
+    const settingsStore = useSettingsStore();
     const token = authStore.token || Cookies.get("akfaadmin_access_token");
+    const language = settingsStore.locale || Cookies.get("akfaadmin_language");
 
-    if (token) {
-      config.headers.set("Authorization", `Bearer ${token}`);
-    }
+    config.headers.set("Authorization", `Bearer ${token}`);
+
+    config.headers.set("Accept-Language", language);
+
+    console.log(config);
     return config;
   },
   (error: AxiosError) => Promise.reject(error)

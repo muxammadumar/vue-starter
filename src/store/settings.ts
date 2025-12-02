@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import Cookies from "js-cookie";
 
 interface ISettingsState {
   locale: string;
@@ -6,12 +7,12 @@ interface ISettingsState {
 
 export const useSettingsStore = defineStore("settings", {
   state: (): ISettingsState => ({
-    locale: localStorage.getItem("locale") || "en",
+    locale: Cookies.get("akfaadmin_language") || "en",
   }),
   actions: {
     setLocale(newLocale: string) {
       this.locale = newLocale;
-      localStorage.setItem("locale", newLocale);
+      Cookies.set("akfaadmin_language", newLocale);
     },
   },
 });

@@ -50,7 +50,7 @@
   "error": {
     "accountBlocked": "Account is blocked. Contact the administrator",
     "accountDeactivates": "This account has been deactivated",
-    "accountUnavailable": "Account unavailable",
+    "ADMIN_NOT_FOUND": "Account unavailable",
     "repetitionBlock": "You entered incorrect data 5 times in a row. Temporary block for 30 minutes"
   },
   "warning": {

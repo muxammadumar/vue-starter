@@ -2,6 +2,15 @@
   <div class="bg-white p-6 rounded-xl w-[480px]">
     <h2 class="heading-2 mb-4 text-center">{{ $t("login.title") }}</h2>
 
+    <el-alert
+      v-if="error"
+      :title="error"
+      type="error"
+      show-icon
+      class="!mb-4"
+      :closable="false"
+    />
+
     <el-form
       ref="formRef"
       :model="form"
@@ -9,7 +18,11 @@
       :label-position="'top'"
       @submit.prevent="handleLogin"
     >
-      <el-form-item prop="email" :label="$t('form.email.label')">
+      <el-form-item
+        prop="email"
+        :label="$t('form.email.label')"
+        :error="error ? t('form.email.invalid') : ''"
+      >
         <el-input
           v-model="form.email"
           :placeholder="$t('form.email.placeholder')"
@@ -19,6 +32,7 @@
       <el-form-item
         prop="password"
         :label="$t('form.password.label')"
+        :error="error ? t('form.password.invalid') : ''"
         class="mb-4"
       >
         <el-input
@@ -40,7 +54,7 @@
       </el-button>
 
       <router-link
-        :to="{ name: 'forgotPasswordView' }"
+        :to="{ name: 'ForgotPassword' }"
         class="w-full block text-center"
       >
         <el-link>{{ $t("link.forgotPassword") }}</el-link>
@@ -52,13 +66,10 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { ref } from "vue";
-import { ElMessage } from "element-plus";
-import { useRouter } from "vue-router";
 import { useAuthStore } from "@/store/auth";
 import type { ILoginPayload } from "@/types";
 
 const { t } = useI18n();
-const router = useRouter();
 const authStore = useAuthStore();
 
 const formRef = ref();
@@ -66,6 +77,8 @@ const form = ref<ILoginPayload>({
   email: "",
   password: "",
 });
+
+const error = ref<string | null>(null);
 
 const loading = ref(false);
 
@@ -86,10 +99,8 @@ const handleLogin = async () => {
     try {
       loading.value = true;
       await authStore.login(form.value);
-
-      router.push({ path: "/" });
     } catch (err: any) {
-      ElMessage.error(err?.response?.data?.message);
+      error.value = err.response?.data?.message;
     } finally {
       loading.value = false;
     }

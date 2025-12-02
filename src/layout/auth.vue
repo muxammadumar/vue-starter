@@ -1,6 +1,6 @@
 <template>
   <el-container>
-    <el-header>
+    <el-header class="fixed top-0 z-50 w-full">
       <AuthHeader />
     </el-header>
     <el-main class="!flex items-center justify-center">

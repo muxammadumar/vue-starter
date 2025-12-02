@@ -1,10 +1,8 @@
-
-
 export interface IForgotPasswordRequest {
-  email: string
+  email: string;
 }
 
 export interface IChangePasswordRequest {
-  password: string,
-  password_confirmation: string
+  password: string;
+  password_confirmation: string;
 }
