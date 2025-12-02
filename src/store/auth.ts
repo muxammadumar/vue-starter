@@ -28,10 +28,12 @@ export const useAuthStore = defineStore("auth", {
     lockSection() {
       this.isSessionLocked = true;
       Cookies.set("akfaadmin_is_idle", "true");
+      router.push({ name: "IdleLock" });
     },
     unlockSection() {
       this.isSessionLocked = false;
       Cookies.remove("akfaadmin_is_idle");
+      router.push({ name: "Dashboard" });
     },
     setToken(token: string) {
       this.token = token;
@@ -56,6 +58,7 @@ export const useAuthStore = defineStore("auth", {
         this.isAuthenticated = true;
         this.setToken(access_token);
         this.getProfile();
+        this.unlockSection();
         router.push({ name: "Dashboard" });
         return true;
       } catch (error: any) {
