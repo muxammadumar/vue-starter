@@ -101,13 +101,16 @@
 </template>
 
 <script setup lang="ts">
-import type { IChangePasswordRequest } from "@/types";
 import { ref, computed } from "vue";
 import type { FormInstance } from "element-plus";
+import { useAuthStore } from "@/store/auth";
+import { useRoute } from "vue-router";
 
+const route = useRoute();
 const formRef = ref<FormInstance>();
+const authStore = useAuthStore();
 
-const form = ref<IChangePasswordRequest>({
+const form = ref({
   password: "",
   password_confirmation: "",
 });
@@ -153,7 +156,10 @@ const handleSubmit = async () => {
 
   try {
     await formRef.value.validate();
-    console.log("Form submitted:", form.value);
+    await authStore.changePassword({
+      password: form.value.password,
+      token: route.query.t as string,
+    });
   } catch (error) {
     console.log("Validation failed:", error);
   }

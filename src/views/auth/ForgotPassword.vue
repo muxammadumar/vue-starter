@@ -64,7 +64,7 @@
           {{ $t("button.outlook") }}</el-button
         >
       </a>
-      <div class="text-center block">
+      <div @click="submitForm('resend')" class="text-center block">
         <el-link> {{ $t("link.resend") }} </el-link>
       </div>
     </div>
@@ -86,11 +86,11 @@ const authStore = useAuthStore();
 
 const loading = ref(false);
 const error = ref<string | null>(null);
-const emailSent = ref(true);
+const emailSent = ref(false);
 
 const formRef = ref();
 const form = ref<IForgotPasswordRequest>({
-  email: "musajonov.me@gmail.com",
+  email: "",
 });
 
 const rules = {
@@ -100,12 +100,13 @@ const rules = {
   ],
 };
 
-const submitForm = () => {
+const submitForm = (type?: "submit" | "resend") => {
   formRef.value.validate(async (valid: boolean) => {
     if (!valid) return;
     try {
       loading.value = true;
       await authStore.forgotPassword(form.value);
+      emailSent.value = true;
     } catch (err: any) {
       if (err.response?.data?.message) {
         error.value = err.response?.data?.message;
@@ -114,7 +115,7 @@ const submitForm = () => {
       loading.value = false;
 
       // should be removed this is just a mock
-      emailSent.value = true;
+      // emailSent.value = true;
     }
   });
 };

@@ -2,20 +2,37 @@ import { defineStore } from "pinia";
 import Cookies from "js-cookie";
 import { authService } from "@/services/auth";
 
-import type { ILoginPayload, IUser, IForgotPasswordRequest } from "@/types";
+import type {
+  ILoginPayload,
+  IUser,
+  IForgotPasswordRequest,
+  IChangePasswordRequest,
+} from "@/types";
 import router from "@/router";
 
 interface IAuthState {
   token: string | null;
   user: IUser | null;
+  isAuthenticated: boolean;
+  isSessionLocked: boolean;
 }
 
 export const useAuthStore = defineStore("auth", {
   state: (): IAuthState => ({
     token: Cookies.get("akfaadmin_access_token") || null,
-    user: null,
+    user: JSON.parse(Cookies.get("akfaadmin_user") || "{}") || null,
+    isAuthenticated: !!Cookies.get("akfaadmin_access_token"),
+    isSessionLocked: !!Cookies.get("akfaadmin_is_idle"),
   }),
   actions: {
+    lockSection() {
+      this.isSessionLocked = true;
+      Cookies.set("akfaadmin_is_idle", "true");
+    },
+    unlockSection() {
+      this.isSessionLocked = false;
+      Cookies.remove("akfaadmin_is_idle");
+    },
     setToken(token: string) {
       this.token = token;
       Cookies.set("akfaadmin_access_token", token, { expires: 7 });
@@ -26,14 +43,17 @@ export const useAuthStore = defineStore("auth", {
     },
     setUser(user: IUser) {
       this.user = user;
+      Cookies.set("akfaadmin_user", JSON.stringify(user), { expires: 7 });
     },
     clearUser() {
       this.user = null;
+      Cookies.remove("akfaadmin_user");
     },
 
     async login(payload: ILoginPayload) {
       try {
         const { access_token } = await authService.login(payload);
+        this.isAuthenticated = true;
         this.setToken(access_token);
         this.getProfile();
         router.push({ name: "Dashboard" });
@@ -56,18 +76,26 @@ export const useAuthStore = defineStore("auth", {
 
     async logout() {
       try {
-        await authService.logout();
-      } catch (error) {
-        console.warn("Logout request failed:", error);
-      } finally {
         this.clearToken();
         this.clearUser();
+        this.isAuthenticated = false;
         router.push({ name: "Login" });
+      } catch (error) {
+        console.warn("Logout request failed:", error);
       }
     },
     async forgotPassword(payload: IForgotPasswordRequest) {
       try {
         await authService.forgotPassword(payload);
+      } catch (error) {
+        console.error("Forgot password failed:", error);
+        throw error;
+      }
+    },
+    async changePassword(payload: IChangePasswordRequest) {
+      try {
+        await authService.changePassword(payload);
+        router.push({ name: "Login" });
       } catch (error) {
         console.error("Forgot password failed:", error);
         throw error;

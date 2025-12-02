@@ -3,7 +3,9 @@ import ru from "@/locales/ru.json";
 import en from "@/locales/en.json";
 import uz from "@/locales/uz.json";
 
-const savedLanguage = localStorage.getItem("app-language") || "en";
+import Cookies from "js-cookie";
+
+const savedLanguage = Cookies.get("akfaadmin_language") || "en";
 
 export const i18n = createI18n({
   locale: savedLanguage,

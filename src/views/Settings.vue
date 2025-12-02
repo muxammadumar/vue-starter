@@ -2,7 +2,7 @@
   <div class="h-full w-full flex flex-col space-y-4">
     <div class="bg-white rounded-2xl p-4 flex items-center justify-between">
       <h2 class="text-2xl font-medium">{{ $t("settings.title") }}</h2>
-      <el-button class="square">
+      <el-button @click="logout()" class="square">
         <Icon name="local-notification" size="20" />
       </el-button>
     </div>
@@ -97,6 +97,14 @@
 </template>
 
 <script setup lang="ts">
+import { useAuthStore } from "@/store/auth";
+
+const authStore = useAuthStore();
+
+const logout = () => {
+  authStore.logout();
+};
+
 import { computed, ref } from "vue";
 import { useLocale } from "@/composables/useLocale";
 

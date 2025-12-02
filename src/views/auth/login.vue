@@ -4,7 +4,7 @@
 
     <el-alert
       v-if="error"
-      :title="t(`error.${error}`)"
+      :title="error"
       type="error"
       show-icon
       class="!mb-4"
@@ -18,7 +18,11 @@
       :label-position="'top'"
       @submit.prevent="handleLogin"
     >
-      <el-form-item prop="email" :label="$t('form.email.label')">
+      <el-form-item
+        prop="email"
+        :label="$t('form.email.label')"
+        :error="error ? t('form.email.invalid') : ''"
+      >
         <el-input
           v-model="form.email"
           :placeholder="$t('form.email.placeholder')"
@@ -28,6 +32,7 @@
       <el-form-item
         prop="password"
         :label="$t('form.password.label')"
+        :error="error ? t('form.password.invalid') : ''"
         class="mb-4"
       >
         <el-input
@@ -69,8 +74,8 @@ const authStore = useAuthStore();
 
 const formRef = ref();
 const form = ref<ILoginPayload>({
-  email: "musajonov.me@gmail.com",
-  password: "password",
+  email: "",
+  password: "",
 });
 
 const error = ref<string | null>(null);
@@ -95,9 +100,7 @@ const handleLogin = async () => {
       loading.value = true;
       await authStore.login(form.value);
     } catch (err: any) {
-      if (err.response?.data?.message) {
-        error.value = err.response?.data?.message;
-      }
+      error.value = err.response?.data?.message;
     } finally {
       loading.value = false;
     }

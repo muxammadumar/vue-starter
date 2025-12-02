@@ -23,6 +23,17 @@ import MedicalContentList from "@/views/MedicalContent.vue";
 
 import Settings from "@/views/Settings.vue";
 
+import {
+  authMiddleware,
+  guestMiddleware,
+  idleLockMiddleware,
+  middlewarePipeline,
+  initAuthStore,
+  type Middleware,
+} from "@/router/middleware";
+
+import { useAuthStore } from "@/store/auth";
+
 const routes: RouteRecordRaw[] = [
   {
     path: "/auth",
@@ -33,6 +44,7 @@ const routes: RouteRecordRaw[] = [
         path: "login",
         name: "Login",
         component: LoginView,
+        meta: { middleware: [guestMiddleware] },
       },
       {
         path: "idle-lock",
@@ -43,11 +55,13 @@ const routes: RouteRecordRaw[] = [
         path: "forgot-password",
         name: "ForgotPassword",
         component: ForgotPasswordView,
+        meta: { middleware: [guestMiddleware] },
       },
       {
         path: "change-password",
         name: "ChangePassword",
         component: ChangePasswordView,
+        meta: { middleware: [guestMiddleware] },
       },
     ],
   },
@@ -60,37 +74,55 @@ const routes: RouteRecordRaw[] = [
         path: "/",
         name: "Dashboard",
         component: Dashboard,
-        meta: { activeMenu: "Dashboard" },
+        meta: { 
+          activeMenu: "Dashboard",
+          middleware: [authMiddleware, idleLockMiddleware]
+        },
       },
       {
         path: "/appeals",
         name: "AppealsList",
         component: AppealsList,
-        meta: { activeMenu: "AppealsList" },
+        meta: { 
+          activeMenu: "AppealsList",
+          middleware: [authMiddleware, idleLockMiddleware]
+        },
       },
       {
         path: "/appeals/:appealId",
         name: "AppealSingle",
         component: AppealSingle,
-        meta: { activeMenu: "AppealsList" },
+        meta: { 
+          activeMenu: "AppealsList",
+          middleware: [authMiddleware, idleLockMiddleware]
+        },
       },
       {
         path: "/consultations",
         name: "ConsultationList",
         component: ConsultationList,
-        meta: { activeMenu: "ConsultationList" },
+        meta: { 
+          activeMenu: "ConsultationList",
+          middleware: [authMiddleware, idleLockMiddleware]
+        },
       },
       {
         path: "/medical-content",
         name: "MedicalContentList",
         component: MedicalContentList,
-        meta: { activeMenu: "MedicalContentList" },
+        meta: { 
+          activeMenu: "MedicalContentList",
+          middleware: [authMiddleware, idleLockMiddleware]
+        },
       },
       {
         path: "/settings",
         name: "Settings",
         component: Settings,
-        meta: { activeMenu: "Settings" },
+        meta: { 
+          activeMenu: "Settings",
+          middleware: [authMiddleware, idleLockMiddleware]
+        },
       },
     ],
   },
@@ -99,6 +131,22 @@ const routes: RouteRecordRaw[] = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+});
+
+router.beforeEach((to, from, next) => {
+  initAuthStore(useAuthStore());
+  const middlewares = (to.meta.middleware as Middleware[]) || [];
+
+  if (!middlewares.length) {
+    return next();
+  }
+
+  const context = { to, from, next };
+  return middlewarePipeline(context, middlewares);
+});
+
+router.onError((error) => {
+  console.error('Router error:', error);
 });
 
 export default router;

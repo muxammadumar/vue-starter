@@ -1,6 +1,6 @@
 import { ref, onMounted, onUnmounted } from "vue";
 
-export function useIdle(timeout = 5 * 60 * 1000) {
+export function useIdle(timeout = 30 * 60 * 1000) {
   const isIdle = ref(false);
   let timer: number | undefined;
 

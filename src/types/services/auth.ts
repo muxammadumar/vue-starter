@@ -28,3 +28,8 @@ export interface IForgotPasswordRequest {
 
 export type UserRole = "support";
 // export type UserRole = "admin" | "moderator" | "user";
+
+export interface IChangePasswordRequest {
+  password: string;
+  token: string;
+}

@@ -4,6 +4,7 @@ import type {
   ILoginPayload,
   ILoginResponse,
   IForgotPasswordRequest,
+  IChangePasswordRequest,
   IUser,
 } from "@/types/services/auth";
 
@@ -24,11 +25,16 @@ export const authService = {
     return data;
   },
 
+  async changePassword(payload: IChangePasswordRequest) {
+    const { data } = await api.post<ILoginResponse>(
+      "/auth-admin/change-password",
+      payload
+    );
+    return data;
+  },
+
   async getProfile() {
     const { data } = await api.get<IUser>("/auth-admin/get-user");
     return data;
-  },
-  async logout(): Promise<void> {
-    await api.post("/auth-admin/logout");
   },
 };

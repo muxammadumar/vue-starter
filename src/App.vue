@@ -20,7 +20,7 @@ const epLocales: Record<string, any> = {
   ru,
 };
 
-const { isIdle } = useIdle(10 * 1000);
+const { isIdle } = useIdle(30 * 60 * 1000);
 
 watch(isIdle, (idle) => {
   if (idle) {

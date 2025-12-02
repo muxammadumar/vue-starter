@@ -12,7 +12,11 @@
         {{ $t("settings.general.language") }}
       </p>
     </template>
-    <el-radio-group v-model="locale" class="custom-radio mb-6" size="large">
+    <el-radio-group
+      v-model="tempLocale"
+      class="custom-radio mb-6"
+      size="large"
+    >
       <el-radio value="en">
         <div class="flex items-center">
           <Icon name="local-flag-en" class="mr-4 w-5" size="24" />
@@ -36,16 +40,20 @@
       <el-button class="!h-12 w-1/2" size="large" @click="emit('close')">{{
         $t("button.cancel")
       }}</el-button>
-      <el-button class="!h-12 w-1/2" size="large" type="primary">{{
-        $t("button.save")
-      }}</el-button>
+      <el-button
+        class="!h-12 w-1/2"
+        size="large"
+        type="primary"
+        @click="saveLocale()"
+        >{{ $t("button.save") }}</el-button
+      >
     </div>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
 import { useLocale } from "@/composables/useLocale";
-import { computed } from "vue";
+import { computed, ref } from "vue";
 
 const props = defineProps({
   open: {
@@ -59,5 +67,12 @@ const emit = defineEmits(["close"]);
 
 const visible = computed(() => props.open);
 
-const { locale } = useLocale();
+const { locale, setLocale } = useLocale();
+
+const tempLocale = ref(locale.value);
+
+const saveLocale = () => {
+  setLocale(tempLocale.value);
+  emit("close");
+};
 </script>
