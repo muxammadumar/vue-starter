@@ -1,26 +1,18 @@
-# --- Build Stage ---
-FROM node:24-alpine AS builder
+FROM node:24
 
 WORKDIR /app
 
-COPY package*.json ./
+# Copy package files
+COPY package.json package-lock.json ./
+
+# Install dependencies
 RUN npm ci
 
+# Copy source code
 COPY . .
-RUN npm run build
 
-# --- Production Stage ---
-FROM nginx:alpine
+# Expose Vite dev server port
+EXPOSE 5173
 
-# Remove default nginx page
-RUN rm -rf /usr/share/nginx/html/*
-
-# Copy built files from the previous stage
-COPY --from=builder /app/dist /usr/share/nginx/html
-
-# Copy your nginx config (optional)
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]
+# Start development server
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
