@@ -5,7 +5,7 @@ import AutoImport from "unplugin-auto-import/vite";
 import Components from "unplugin-vue-components/vite";
 import { ElementPlusResolver } from "unplugin-vue-components/resolvers";
 import { resolve } from "path";
-import svgLoader from "vite-svg-loader"
+import svgLoader from "vite-svg-loader";
 
 export default defineConfig({
   plugins: [
@@ -15,8 +15,11 @@ export default defineConfig({
     Components({ resolvers: [ElementPlusResolver()] }),
     svgLoader({
       svgo: true,
-    })
+    }),
   ],
+  server: {
+    allowedHosts: ["admin.caupuls.uz"],
+  },
   resolve: {
     alias: {
       "@": resolve(__dirname, "src"),
