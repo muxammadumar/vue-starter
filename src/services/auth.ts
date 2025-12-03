@@ -18,7 +18,7 @@ export const authService = {
   },
 
   async forgotPassword(payload: IForgotPasswordRequest) {
-    const { data } = await api.post<ILoginResponse>(
+    const { data } = await api.post(
       "/auth-admin/forgot-password",
       payload
     );
@@ -26,8 +26,16 @@ export const authService = {
   },
 
   async changePassword(payload: IChangePasswordRequest) {
-    const { data } = await api.post<ILoginResponse>(
+    const { data } = await api.post(
       "/auth-admin/change-password",
+      payload
+    );
+    return data;
+  },
+
+  async updatePassword(payload: { oldPassword: string; newPassword: string }) {
+    const { data } = await api.post(
+      "/auth-admin/update-password",
       payload
     );
     return data;

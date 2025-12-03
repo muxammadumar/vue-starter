@@ -12,7 +12,7 @@ export const useSettingsStore = defineStore("settings", {
   actions: {
     setLocale(newLocale: string) {
       this.locale = newLocale;
-      Cookies.set("akfaadmin_language", newLocale);
+      Cookies.set("akfaadmin_language", newLocale), { expires: 7 };
     },
   },
 });

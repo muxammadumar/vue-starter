@@ -33,3 +33,8 @@ export interface IChangePasswordRequest {
   password: string;
   token: string;
 }
+export interface IUpdatePasswordRequest {
+  oldPassword: string;
+  newPassword: string;
+}
+

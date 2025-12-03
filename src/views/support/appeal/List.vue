@@ -5,6 +5,14 @@
     >
       <h1 class="heading-2">{{ $t("appeals.title") }}</h1>
       <el-form :model="filter" class="flex gap-2">
+        <el-form-item class="!mb-0 w-60" prop="search">
+          <el-input
+            :placeholder="$t('filter.search.placeholder')"
+            v-model="filter.search"
+            size="default"
+            :suffix-icon="Search"
+          />
+        </el-form-item>
         <el-form-item class="!mb-0 w-40" prop="status">
           <el-select v-model="filter.status" size="default">
             <el-option :label="$t('filter.status.newest')" value="newest" />
@@ -20,13 +28,6 @@
             <el-option :label="$t('filter.agent.all')" value="all" />
           </el-select>
         </el-form-item>
-        <el-form-item class="!mb-0 w-40" prop="search">
-          <el-input
-            :placeholder="$t('filter.search.placeholder')"
-            v-model="filter.search"
-            size="default"
-          />
-        </el-form-item>
       </el-form>
     </div>
     <KanbanWrapper class="grow" />
@@ -36,6 +37,7 @@
 <script setup lang="ts">
 import KanbanWrapper from "@/components/ui/Kanban/Wrapper.vue";
 import { ref } from "vue";
+import { Search } from "@element-plus/icons-vue";
 
 interface IFilter {
   search: string;

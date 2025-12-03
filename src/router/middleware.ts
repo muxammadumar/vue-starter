@@ -42,7 +42,7 @@ export const roleMiddleware = (allowedRoles: string[]): Middleware => {
     const userRole = authStore.user?.role;
 
     if (!userRole || !allowedRoles.includes(userRole)) {
-      next({ name: "Dashboard" });
+      next({ name: "AppealsList" });
     } else {
       next();
     }
@@ -55,7 +55,7 @@ export const idleLockMiddleware: Middleware = (to, from, next) => {
   if (isLocked && to.name !== "IdleLock") {
     next({ name: "IdleLock" });
   } else if (!isLocked && to.name === "IdleLock") {
-    next({ name: "Dashboard" });
+    next({ name: "AppealsList" });
   } else {
     next();
   }
@@ -66,7 +66,7 @@ export const permissionMiddleware = (permission: string): Middleware => {
     const role = authStore.user?.role;
 
     if (role !== permission) {
-      next({ name: "Dashboard" });
+      next({ name: "AppealsList" });
     } else {
       next();
     }

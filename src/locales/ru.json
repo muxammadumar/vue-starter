@@ -101,6 +101,10 @@
       }
     }
   },
+  "notifications": {
+    "title": "Уведомления",
+    "markAllAsRead": "Отметить все прочитанным"
+  },
   "changePasswordDialog": {
     "title": "Смена пароля"
   },
@@ -109,7 +113,9 @@
     "reviews": "Обращения",
     "onlineConsultations": "Онлайн консультации",
     "medicalContent": "Медицинский контент",
-    "settings": "Настройки"
+    "settings": "Настройки",
+    "agents": "Агенты поддержки",
+    "notifications": "Уведомления"
   },
   "form": {
     "email": {

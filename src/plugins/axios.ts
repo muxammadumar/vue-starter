@@ -28,7 +28,6 @@ api.interceptors.request.use(
 
     config.headers.set("Accept-Language", language);
 
-    console.log(config);
     return config;
   },
   (error: AxiosError) => Promise.reject(error)
