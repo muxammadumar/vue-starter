@@ -130,6 +130,11 @@
 import { ref, computed } from "vue";
 import type { FormInstance } from "element-plus";
 import type { FormRules } from "element-plus";
+import { useI18n } from "vue-i18n";
+import { useAuthStore } from "@/store/auth";
+
+const { t } = useI18n();
+const authStore = useAuthStore();
 
 const props = defineProps({
   open: {
@@ -187,7 +192,7 @@ const rules: FormRules = {
   oldPassword: [
     {
       required: true,
-      message: "Please enter your current password",
+      message: t("form.oldPassword.required"),
       trigger: "blur",
     },
   ],
@@ -195,7 +200,7 @@ const rules: FormRules = {
   password: [
     {
       required: true,
-      message: "Please enter your new password",
+      message: t("form.password.required"),
       trigger: "blur",
     },
     {
@@ -207,17 +212,13 @@ const rules: FormRules = {
         const pwd = value ?? "";
 
         if (pwd.length < 8) {
-          return callback(new Error("Password must be at least 8 characters"));
+          return callback(new Error(t("form.password.minLen")));
         }
         if (!/[A-Z]/.test(pwd) || !/[a-z]/.test(pwd)) {
-          return callback(
-            new Error("Password must contain both upper and lower case letters")
-          );
+          return callback(new Error(t("form.password.characters")));
         }
         if (!/[\d\W]/.test(pwd)) {
-          return callback(
-            new Error("Password must contain at least one digit or symbol")
-          );
+          return callback(new Error(t("form.password.digit")));
         }
 
         callback();
@@ -229,7 +230,7 @@ const rules: FormRules = {
   password_confirmation: [
     {
       required: true,
-      message: "Please confirm your new password",
+      message: t("form.password.required"),
       trigger: "blur",
     },
     {
@@ -240,10 +241,10 @@ const rules: FormRules = {
       ) => {
         const confirmation = value ?? "";
         if (confirmation === "") {
-          return callback(new Error("Please confirm your new password"));
+          return callback(new Error(t("form.password.required")));
         }
         if (confirmation !== form.value.password) {
-          return callback(new Error("Passwords do not match"));
+          return callback(new Error(t("form.password.match")));
         }
         callback();
       },
@@ -267,15 +268,17 @@ const handleSubmit = async () => {
 
   try {
     await formRef.value.validate();
-    emit("submit", {
+    await authStore.updatePassword({
       oldPassword: form.value.oldPassword,
       newPassword: form.value.password,
     });
+    // emit("submit", {
+    //   oldPassword: form.value.oldPassword,
+    //   newPassword: form.value.password,
+    // });
     emit("close");
   } catch (err) {
-    // validation failed (errors already shown by Element Plus)
-    // you can optionally scroll to first error or focus
-    // console.log("Validation failed:", err);
+    console.log("Validation failed:", err);
   }
 };
 </script>

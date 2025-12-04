@@ -21,7 +21,8 @@
     </div>
     <p class="text-xs text-[#909399] mb-3">10 минут назад</p>
     <div v-if="appeal.assigned_to" class="flex">
-      <el-avatar class="mr-2" :size="24" :src="appeal.assigned_to?.avatar" />
+      <el-avatar class="mr-2" :size="24" :src="appeal.assigned_to" />
+      <!-- <el-avatar class="mr-2" :size="24" :src="appeal.assigned_to?.avatar" /> -->
       <p class="text-sm text-[#303133]">
         {{ appeal.assigned_to?.id ?? "ism familya" }}
       </p>

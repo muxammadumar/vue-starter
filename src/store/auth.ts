@@ -7,6 +7,7 @@ import type {
   IUser,
   IForgotPasswordRequest,
   IChangePasswordRequest,
+  IUpdatePasswordRequest,
 } from "@/types";
 import router from "@/router";
 
@@ -28,10 +29,12 @@ export const useAuthStore = defineStore("auth", {
     lockSection() {
       this.isSessionLocked = true;
       Cookies.set("akfaadmin_is_idle", "true");
+      router.push({ name: "IdleLock" });
     },
     unlockSection() {
       this.isSessionLocked = false;
       Cookies.remove("akfaadmin_is_idle");
+      router.push({ name: "AppealsList" });
     },
     setToken(token: string) {
       this.token = token;
@@ -56,7 +59,8 @@ export const useAuthStore = defineStore("auth", {
         this.isAuthenticated = true;
         this.setToken(access_token);
         this.getProfile();
-        router.push({ name: "Dashboard" });
+        this.unlockSection();
+        router.push({ name: "AppealsList" });
         return true;
       } catch (error: any) {
         console.error("Login failed:", error);
@@ -98,6 +102,15 @@ export const useAuthStore = defineStore("auth", {
         router.push({ name: "Login" });
       } catch (error) {
         console.error("Forgot password failed:", error);
+        throw error;
+      }
+    },
+
+    async updatePassword(payload: IUpdatePasswordRequest) {
+      try {
+        await authService.updatePassword(payload);
+      } catch (error) {
+        console.error("Update password failed:", error);
         throw error;
       }
     },

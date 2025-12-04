@@ -11,7 +11,6 @@ import ru from "element-plus/es/locale/lang/ru";
 
 import { useLocale } from "@/composables/useLocale";
 import { useIdle } from "@/composables/useIdle";
-import { watch } from "vue";
 
 const { locale } = useLocale();
 
@@ -20,12 +19,5 @@ const epLocales: Record<string, any> = {
   ru,
 };
 
-const { isIdle } = useIdle(30 * 60 * 1000);
-
-watch(isIdle, (idle) => {
-  if (idle) {
-    console.log("idle");
-    // do something
-  }
-});
+useIdle(30 * 60 * 1000);
 </script>

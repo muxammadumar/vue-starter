@@ -1,6 +1,6 @@
 <template>
   <el-container>
-    <el-aside width="272px">
+    <el-aside class="!overflow-visible" width="272px">
       <Sidebar />
     </el-aside>
     <el-main>

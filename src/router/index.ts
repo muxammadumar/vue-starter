@@ -12,16 +12,19 @@ import IdleLockView from "@/views/auth/IdleLock.vue";
 import ForgotPasswordView from "@/views/auth/ForgotPassword.vue";
 import ChangePasswordView from "@/views/auth/ChangePassword.vue";
 
-import Dashboard from "@/views/Dashboard.vue";
+// import Dashboard from "@/views/Dashboard.vue";
 
 import AppealsList from "@/views/support/appeal/List.vue";
 import AppealSingle from "@/views/support/appeal/Single.vue";
 
-import ConsultationList from "@/views/Consultation.vue";
+import AgentsList from "@/views/support/Agents.vue";
 
-import MedicalContentList from "@/views/MedicalContent.vue";
+// import ConsultationList from "@/views/Consultation.vue";
+
+// import MedicalContentList from "@/views/MedicalContent.vue";
 
 import Settings from "@/views/Settings.vue";
+import Profile from "@/views/Profile.vue";
 
 import {
   authMiddleware,
@@ -50,6 +53,7 @@ const routes: RouteRecordRaw[] = [
         path: "idle-lock",
         name: "IdleLock",
         component: IdleLockView,
+        // meta: { middleware: [guestMiddleware] },
       },
       {
         path: "forgot-password",
@@ -69,60 +73,73 @@ const routes: RouteRecordRaw[] = [
     path: "/",
     name: "defaultLayout",
     component: DefaultLayout,
+    meta: {
+      middleware: [authMiddleware, idleLockMiddleware],
+    },
     children: [
-      {
-        path: "/",
-        name: "Dashboard",
-        component: Dashboard,
-        meta: { 
-          activeMenu: "Dashboard",
-          middleware: [authMiddleware, idleLockMiddleware]
-        },
-      },
+      // {
+      //   path: "/",
+      //   name: "Dashboard",
+      //   component: Dashboard,
+      //   meta: {
+      //     activeMenu: "Dashboard",
+      //   },
+      // },
       {
         path: "/appeals",
         name: "AppealsList",
         component: AppealsList,
-        meta: { 
+        meta: {
           activeMenu: "AppealsList",
-          middleware: [authMiddleware, idleLockMiddleware]
         },
       },
       {
         path: "/appeals/:appealId",
         name: "AppealSingle",
         component: AppealSingle,
-        meta: { 
+        meta: {
           activeMenu: "AppealsList",
-          middleware: [authMiddleware, idleLockMiddleware]
         },
       },
       {
-        path: "/consultations",
-        name: "ConsultationList",
-        component: ConsultationList,
-        meta: { 
-          activeMenu: "ConsultationList",
-          middleware: [authMiddleware, idleLockMiddleware]
+        path: "/agents",
+        name: "AgentsList",
+        component: AgentsList,
+        meta: {
+          activeMenu: "AgentsList",
         },
       },
-      {
-        path: "/medical-content",
-        name: "MedicalContentList",
-        component: MedicalContentList,
-        meta: { 
-          activeMenu: "MedicalContentList",
-          middleware: [authMiddleware, idleLockMiddleware]
-        },
-      },
+      // {
+      //   path: "/consultations",
+      //   name: "ConsultationList",
+      //   component: ConsultationList,
+      //   meta: {
+      //     activeMenu: "ConsultationList",
+      //   },
+      // },
+      // {
+      //   path: "/medical-content",
+      //   name: "MedicalContentList",
+      //   component: MedicalContentList,
+      //   meta: {
+      //     activeMenu: "MedicalContentList",
+      //   },
+      // },
       {
         path: "/settings",
         name: "Settings",
         component: Settings,
-        meta: { 
+        meta: {
           activeMenu: "Settings",
-          middleware: [authMiddleware, idleLockMiddleware]
         },
+      },
+      {
+        path: "/profile",
+        name: "Profile",
+        component: Profile,
+        // meta: {
+        //   activeMenu: "Settings",
+        // },
       },
     ],
   },
@@ -146,7 +163,7 @@ router.beforeEach((to, from, next) => {
 });
 
 router.onError((error) => {
-  console.error('Router error:', error);
+  console.error("Router error:", error);
 });
 
 export default router;

@@ -1,5 +1,6 @@
 <template>
-  <div class="flex flex-col h-screen">
+  <div class="flex flex-col h-screen relative overflow-visible">
+    <Notifications @close="showNotificationModal = false" v-if="showNotificationModal" />
     <div class="flex items-center gap-3 p-6">
       <img class="w-10" src="/logo-circle.svg" alt="Logo" />
       <div>
@@ -13,12 +14,29 @@
         class="h-full border-b border-[#EBEBEB] pb-4"
       >
         <div class="grow">
+          <el-menu-item
+            ref="notificationMenu"
+            index="notifications"
+            @click="showNotifications"
+            :class="{ 'is-active': showNotificationModal }"
+          >
+            <Icon name="local-bell" size="20" class="mr-2" />
+            <template #title
+              ><p class="paragraph-2">
+                {{ t("menu.notifications") }}
+              </p></template
+            >
+          </el-menu-item>
+          <el-divider class="!my-5 !border-[#EBEBEB]" />
           <router-link
             v-for="item in menu.slice(0, menu.length - 1)"
             :key="item.name"
             :to="{ name: item.name }"
           >
-            <el-menu-item :index="item.name">
+            <el-menu-item
+              :index="item.name"
+              :class="{ 'is-active': activeName === item.name }"
+            >
               <Icon :name="item.icon" size="20" class="mr-2" />
               <template #title
                 ><p class="paragraph-2">{{ item.title }}</p></template
@@ -55,8 +73,9 @@
 <script setup lang="ts">
 import Icon from "@/components/ui/Icon.vue";
 import { useI18n } from "vue-i18n";
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
+import Notifications from "@/components/layout/Notifications.vue";
 
 const { t } = useI18n();
 
@@ -65,24 +84,14 @@ const activeName = computed(() => route.meta.activeMenu);
 
 const menu = computed(() => [
   {
-    title: t("menu.dashboard"),
-    icon: "local-grid",
-    name: "Dashboard",
-  },
-  {
     title: t("menu.reviews"),
     icon: "local-chat",
     name: "AppealsList",
   },
   {
-    title: t("menu.onlineConsultations"),
-    icon: "local-video-ai",
-    name: "ConsultationList",
-  },
-  {
-    title: t("menu.medicalContent"),
-    icon: "local-folders",
-    name: "MedicalContentList",
+    title: t("menu.agents"),
+    icon: "local-user",
+    name: "AgentsList",
   },
   {
     title: t("menu.settings"),
@@ -90,4 +99,11 @@ const menu = computed(() => [
     name: "Settings",
   },
 ]);
+
+const notificationMenu = ref(null);
+const showNotificationModal = ref(false);
+
+const showNotifications = () => {
+  showNotificationModal.value = !showNotificationModal.value;
+};
 </script>
