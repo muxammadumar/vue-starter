@@ -24,6 +24,7 @@ import AgentsList from "@/views/support/Agents.vue";
 // import MedicalContentList from "@/views/MedicalContent.vue";
 
 import Settings from "@/views/Settings.vue";
+import Profile from "@/views/Profile.vue";
 
 import {
   authMiddleware,
@@ -52,7 +53,7 @@ const routes: RouteRecordRaw[] = [
         path: "idle-lock",
         name: "IdleLock",
         component: IdleLockView,
-        meta: { middleware: [guestMiddleware] },
+        // meta: { middleware: [guestMiddleware] },
       },
       {
         path: "forgot-password",
@@ -131,6 +132,14 @@ const routes: RouteRecordRaw[] = [
         meta: {
           activeMenu: "Settings",
         },
+      },
+      {
+        path: "/profile",
+        name: "Profile",
+        component: Profile,
+        // meta: {
+        //   activeMenu: "Settings",
+        // },
       },
     ],
   },

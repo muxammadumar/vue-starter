@@ -2,7 +2,7 @@
   <el-dialog
     @close="emit('close')"
     v-model="visible"
-    width="400"
+    width="448"
     align-center
     :show-close="false"
     center

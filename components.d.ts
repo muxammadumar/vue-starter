@@ -63,6 +63,8 @@ declare module 'vue' {
     Item: typeof import('./src/components/ui/Kanban/Item.vue')['default']
     LocaleDialog: typeof import('./src/components/ui/LocaleDialog.vue')['default']
     LocaleSelect: typeof import('./src/components/ui/LocaleSelect.vue')['default']
+    LogoutDialog: typeof import('./src/components/ui/Profile/LogoutDialog.vue')['default']
+    LogoutModal: typeof import('./src/components/ui/Profile/LogoutModal.vue')['default']
     MedCard: typeof import('./src/components/ui/Appeal/MedCard.vue')['default']
     Message: typeof import('./src/components/ui/Appeal/Chat/Message.vue')['default']
     Modal: typeof import('./src/components/ui/Appeal/History/Modal.vue')['default']

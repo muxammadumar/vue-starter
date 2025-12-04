@@ -7,7 +7,7 @@ interface ISettingsState {
 
 export const useSettingsStore = defineStore("settings", {
   state: (): ISettingsState => ({
-    locale: Cookies.get("akfaadmin_language") || "en",
+    locale: Cookies.get("akfaadmin_language") || "ru",
   }),
   actions: {
     setLocale(newLocale: string) {

@@ -105,6 +105,23 @@
     "title": "Уведомления",
     "markAllAsRead": "Отметить все прочитанным"
   },
+  "profile": {
+    "title": "Профиль",
+    "logOut": "Выйти из системы",
+    "email": "E-mail/Логин",
+    "phone": "Номер телефона",
+    "gender": "Пол",
+    "birthDate": "Дата рождения",
+    "male": "Мужчина",
+    "female": "Женщина",
+    "role": "Роль",
+    "languages": "Владение языками",
+    "createdAt": "В системе с",
+    "lastLogin": "Последний вход",
+    "tabs": {
+      "information": "Информация"
+    }
+  },
   "changePasswordDialog": {
     "title": "Смена пароля"
   },

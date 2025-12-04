@@ -7,7 +7,7 @@ import type {
   IUser,
   IForgotPasswordRequest,
   IChangePasswordRequest,
-  IUpdatePasswordRequest
+  IUpdatePasswordRequest,
 } from "@/types";
 import router from "@/router";
 
