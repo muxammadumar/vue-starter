@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="notificationRef"
     class="w-110 absolute top-5 left-[calc(100%+20px)] bg-white p-6 pt-8 z-10 h-[calc(100%-40px)] rounded-3xl overflow-hidden nt-shadow"
   >
     <div class="flex items-center justify-between w-full mb-4">
@@ -33,11 +34,33 @@
 </template>
 
 <script setup lang="ts">
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+
 const emit = defineEmits(["close"]);
+const notificationRef = ref<HTMLElement | null>(null);
+
 const markAllAsRead = () => {};
+
 const close = () => {
   emit("close");
 };
+
+const handleClickOutside = (event: MouseEvent) => {
+  if (notificationRef.value && !notificationRef.value.contains(event.target as Node)) {
+    close();
+  }
+};
+
+onMounted(() => {
+  // Add a small delay to prevent immediate closing if the notification was just opened
+  setTimeout(() => {
+    document.addEventListener('click', handleClickOutside);
+  }, 100);
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleClickOutside);
+});
 </script>
 
 <style lang="scss">

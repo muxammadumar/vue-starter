@@ -5,11 +5,11 @@ import uz from "@/locales/uz.json";
 
 import Cookies from "js-cookie";
 
-const savedLanguage = Cookies.get("akfaadmin_language") || "ru";
+const savedLanguage = Cookies.get("akfaadmin_language");
 
+// fallbackLocale: "en",
 export const i18n = createI18n({
   locale: savedLanguage,
-  fallbackLocale: "ru",
   legacy: false,
   globalInjection: true,
   messages: {

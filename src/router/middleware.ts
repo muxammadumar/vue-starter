@@ -31,7 +31,7 @@ export const guestMiddleware: Middleware = (to, from, next) => {
   const isAuthenticated = authStore.isAuthenticated;
 
   if (isAuthenticated && to.path.startsWith("/auth")) {
-    return next({ path: "/", replace: true });
+    return next({ name: "AppealsList", replace: true });
   }
 
   next();
