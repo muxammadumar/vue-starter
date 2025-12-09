@@ -9,18 +9,21 @@
       <div class="flex items-center">
         <Icon name="local-flag-en" class="mr-2 w-5" />
         English
+        <Icon name="el-check" class="ml-auto" v-if="locale === 'en'" size="16"/>
       </div>
     </el-option>
     <el-option label="Русский" value="ru">
       <div class="flex items-center">
         <Icon name="local-flag-ru" class="mr-2 w-5" />
         Русский
+        <Icon name="el-check" class="ml-auto" v-if="locale === 'ru'" size="16"/>
       </div>
     </el-option>
     <el-option label="O'zbekcha" value="uz">
       <div class="flex items-center">
         <Icon name="local-flag-uz" class="mr-2 w-5" />
         O'zbekcha
+        <Icon name="el-check" class="ml-auto" v-if="locale === 'uz'" size="16"/>
       </div>
     </el-option>
   </el-select>
