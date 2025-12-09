@@ -28,6 +28,7 @@ export const useAuthStore = defineStore("auth", {
   actions: {
     lockSection() {
       this.isSessionLocked = true;
+      this.isAuthenticated = false;
       Cookies.set("akfaadmin_is_idle", "true");
       router.push({ name: "IdleLock" });
     },
