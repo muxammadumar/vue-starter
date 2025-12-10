@@ -3,7 +3,7 @@
     <router-link :to="{ name: 'AppealsList' }" name="home">
       <img src="/Logo.svg" alt="Logo" />
     </router-link>
-    <el-form-item class="w-[150px] !mb-0">
+    <el-form-item class="w-[170px] !mb-0">
       <LocaleSelect />
     </el-form-item>
   </header>
