@@ -1,11 +1,14 @@
 <template>
   <div class="flex flex-col h-screen relative overflow-visible">
-    <Notifications @close="showNotificationModal = false" v-if="showNotificationModal" />
+    <Notifications
+      @close="showNotificationModal = false"
+      v-if="showNotificationModal"
+    />
     <div class="flex items-center gap-3 p-6">
       <img class="w-10" src="/logo-circle.svg" alt="Logo" />
       <div>
         <h6 class="heading-6">Akfa Medline</h6>
-        <p class="paragraph-3">Back-end admin</p>
+        <p class="paragraph-3">Support panel</p>
       </div>
     </div>
     <div class="grow w-full p-5">
@@ -56,17 +59,15 @@
         </router-link>
       </el-menu>
     </div>
-    <div class="p-6 flex items-center gap-3">
+    <RouterLink :to="{ name: 'Profile' }" class="p-6 flex items-center gap-3">
       <img class="w-10 h-10" src="@/assets/images/profile.png" />
-      <div class="grow">
-        <div class="flex">
-          <h6 class="heading-6">Пользователь</h6>
-          <Icon name="local-verified" size="20" class="ml-0.5" />
+      <div class="grow min-w-0 overflow-hidden">
+        <div class="flex items-center gap-1">
+          <h6 class="heading-6 truncate max-w-[200px]">{{ user?.fullName }}</h6>
         </div>
-        <p class="paragraph-3">Администратор</p>
+        <p class="paragraph-3 truncate">{{ user?.role }}</p>
       </div>
-      <Icon name="el-ArrowRight" size="24" class="max-w-5" />
-    </div>
+    </RouterLink>
   </div>
 </template>
 
@@ -76,11 +77,16 @@ import { useI18n } from "vue-i18n";
 import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
 import Notifications from "@/components/layout/Notifications.vue";
+import { useAuthStore } from "@/store/auth";
+
+const authStore = useAuthStore();
 
 const { t } = useI18n();
 
 const route = useRoute();
 const activeName = computed(() => route.meta.activeMenu);
+
+const user = computed(() => authStore.user);
 
 const menu = computed(() => [
   {
@@ -100,7 +106,6 @@ const menu = computed(() => [
   },
 ]);
 
-const notificationMenu = ref(null);
 const showNotificationModal = ref(false);
 
 const showNotifications = () => {
