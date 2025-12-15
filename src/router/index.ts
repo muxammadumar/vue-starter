@@ -5,23 +5,19 @@ import {
 } from "vue-router";
 
 import AuthLayout from "@/layout/auth.vue";
-import DefaultLayout from "@/layout/default.vue";
+import SupportLayout from "@/layout/support.vue";
+import OperatorLayout from "@/layout/operator.vue";
 
 import LoginView from "@/views/auth/Login.vue";
 import IdleLockView from "@/views/auth/IdleLock.vue";
 import ForgotPasswordView from "@/views/auth/ForgotPassword.vue";
 import ChangePasswordView from "@/views/auth/ChangePassword.vue";
 
-// import Dashboard from "@/views/Dashboard.vue";
-
 import AppealsList from "@/views/support/appeal/List.vue";
 import AppealSingle from "@/views/support/appeal/Single.vue";
-
 import AgentsList from "@/views/support/Agents.vue";
 
-// import ConsultationList from "@/views/Consultation.vue";
-
-// import MedicalContentList from "@/views/MedicalContent.vue";
+import ActiveConsultation from "@/views/operator/Consultation.vue";
 
 import Settings from "@/views/Settings.vue";
 import Profile from "@/views/Profile.vue";
@@ -70,9 +66,9 @@ const routes: RouteRecordRaw[] = [
     ],
   },
   {
-    path: "/",
-    name: "defaultLayout",
-    component: DefaultLayout,
+    path: "/support",
+    name: "supportLayout",
+    component: SupportLayout,
     meta: {
       middleware: [authMiddleware, idleLockMiddleware],
     },
@@ -86,7 +82,7 @@ const routes: RouteRecordRaw[] = [
       //   },
       // },
       {
-        path: "/appeals",
+        path: "appeals",
         name: "AppealsList",
         component: AppealsList,
         meta: {
@@ -94,7 +90,7 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        path: "/appeals/:appealId",
+        path: "appeals/:appealId",
         name: "AppealSingle",
         component: AppealSingle,
         meta: {
@@ -102,7 +98,7 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        path: "/agents",
+        path: "agents",
         name: "AgentsList",
         component: AgentsList,
         meta: {
@@ -126,7 +122,7 @@ const routes: RouteRecordRaw[] = [
       //   },
       // },
       {
-        path: "/settings",
+        path: "settings",
         name: "Settings",
         component: Settings,
         meta: {
@@ -134,12 +130,30 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        path: "/profile",
+        path: "profile",
         name: "Profile",
         component: Profile,
         // meta: {
         //   activeMenu: "Settings",
         // },
+      },
+    ],
+  },
+  {
+    path: "/operator",
+    name: "operatorLayout",
+    component: OperatorLayout,
+    meta: {
+      middleware: [authMiddleware, idleLockMiddleware],
+    },
+    children: [
+      {
+        path: "/",
+        name: "ActiveConsultation",
+        component: ActiveConsultation,
+        meta: {
+          activeMenu: "ActiveConsultation",
+        },
       },
     ],
   },
