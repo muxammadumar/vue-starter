@@ -18,6 +18,7 @@ import AppealSingle from "@/views/support/appeal/Single.vue";
 import AgentsList from "@/views/support/Agents.vue";
 
 import ActiveConsultation from "@/views/operator/Consultation.vue";
+import ConsultationHistory from "@/views/operator/ConsultationHistory.vue";
 
 import Settings from "@/views/Settings.vue";
 import Profile from "@/views/Profile.vue";
@@ -38,6 +39,7 @@ const routes: RouteRecordRaw[] = [
     path: "/auth",
     name: "authLayout",
     component: AuthLayout,
+    redirect: "/auth/login",
     children: [
       {
         path: "login",
@@ -69,18 +71,11 @@ const routes: RouteRecordRaw[] = [
     path: "/support",
     name: "supportLayout",
     component: SupportLayout,
+    redirect: "/support/appeals",
     meta: {
       middleware: [authMiddleware, idleLockMiddleware],
     },
     children: [
-      // {
-      //   path: "/",
-      //   name: "Dashboard",
-      //   component: Dashboard,
-      //   meta: {
-      //     activeMenu: "Dashboard",
-      //   },
-      // },
       {
         path: "appeals",
         name: "AppealsList",
@@ -105,22 +100,7 @@ const routes: RouteRecordRaw[] = [
           activeMenu: "AgentsList",
         },
       },
-      // {
-      //   path: "/consultations",
-      //   name: "ConsultationList",
-      //   component: ConsultationList,
-      //   meta: {
-      //     activeMenu: "ConsultationList",
-      //   },
-      // },
-      // {
-      //   path: "/medical-content",
-      //   name: "MedicalContentList",
-      //   component: MedicalContentList,
-      //   meta: {
-      //     activeMenu: "MedicalContentList",
-      //   },
-      // },
+
       {
         path: "settings",
         name: "Settings",
@@ -133,9 +113,6 @@ const routes: RouteRecordRaw[] = [
         path: "profile",
         name: "Profile",
         component: Profile,
-        // meta: {
-        //   activeMenu: "Settings",
-        // },
       },
     ],
   },
@@ -146,13 +123,22 @@ const routes: RouteRecordRaw[] = [
     meta: {
       middleware: [authMiddleware, idleLockMiddleware],
     },
+    redirect: "/operator/active-consultation",
     children: [
       {
-        path: "/",
+        path: "active-consultation",
         name: "ActiveConsultation",
         component: ActiveConsultation,
         meta: {
           activeMenu: "ActiveConsultation",
+        },
+      },
+      {
+        path: "consultation-history",
+        name: "ConsultationHistory",
+        component: ConsultationHistory,
+        meta: {
+          activeMenu: "ConsultationHistory",
         },
       },
     ],

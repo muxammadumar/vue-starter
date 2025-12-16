@@ -6,7 +6,7 @@
           <el-descriptions :column="1" label-width="220">
             <el-descriptions-item :label="$t('profile.email')">
               <el-link
-                class="!text-[#171717] hover:!text-[#e93544]"
+                class="!text-[#171717] hover:!text-[#E93544]"
                 :href="`mailto:${user?.email}`"
               >
                 {{ user?.email }}
@@ -14,7 +14,7 @@
             </el-descriptions-item>
             <el-descriptions-item :label="$t('profile.phone')">
               <el-link
-                class="!text-[#171717] hover:!text-[#e93544]"
+                class="!text-[#171717] hover:!text-[#E93544]"
                 :href="`tel:+998909909099`"
               >
                 +99890 990 90 99

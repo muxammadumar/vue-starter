@@ -19,5 +19,5 @@ const epLocales: Record<string, any> = {
   ru,
 };
 
-useIdle(30 * 60 * 1000);
+useIdle(300 * 60 * 1000);
 </script>

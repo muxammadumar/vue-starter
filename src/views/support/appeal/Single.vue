@@ -57,7 +57,7 @@
 <script setup lang="ts">
 import Icon from "@/components/ui/Icon.vue";
 
-import Chat from "@/components/ui/Appeal/Chat/index.vue";
+import Chat from "@/components/ui/Chat/index.vue";
 import History from "@/components/ui/Appeal/History/index.vue";
 import MedCard from "@/components/ui/Appeal/MedCard.vue";
 import Activities from "@/components/ui/Appeal/Activities/index.vue";
