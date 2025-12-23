@@ -15,7 +15,7 @@
           <el-tab-pane name="conclusion">
             <template #label>
               <span class="custom-tabs-label">
-                <span>{{ $t("consultation.tabs.conclusion") }}</span>
+                <span>{{ $t("operator.consultation.tabs.conclusion") }}</span>
               </span>
             </template>
             <!-- <Information class="overflow-auto h-full" /> -->
@@ -23,7 +23,7 @@
           <el-tab-pane name="history">
             <template #label>
               <span class="custom-tabs-label">
-                <span>{{ $t("consultation.tabs.history") }}</span>
+                <span>{{ $t("operator.consultation.tabs.history") }}</span>
               </span>
             </template>
             <!-- <History class="overflow-auto h-full" /> -->
@@ -31,7 +31,7 @@
           <el-tab-pane name="symptomHistory">
             <template #label>
               <span class="custom-tabs-label">
-                <span>{{ $t("consultation.tabs.symptomHistory") }}</span>
+                <span>{{ $t("operator.consultation.tabs.symptomHistory") }}</span>
               </span>
             </template>
             <!-- <MedCard class="overflow-auto h-full" /> -->
@@ -51,8 +51,12 @@
               <p class="text-[#5C5C5C] text-sm">Онлайн</p>
             </div>
             <el-button @click="muted = !muted" class="square">
-              <Icon name="local-pause" />
-              <el-switch v-model="muted" size="small" />
+              <Icon name="local-pause" class="mr-2" />
+              <el-switch
+                class="pointer-events-none"
+                v-model="muted"
+                size="small"
+              />
             </el-button>
             <el-button class="square">
               <Icon name="local-video-call" />

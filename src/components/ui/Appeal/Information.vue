@@ -2,35 +2,35 @@
   <div class="space-y-3">
     <div class="bg-[#FAFAFA] rounded-xl p-4">
       <el-descriptions :column="1" label-width="220">
-        <el-descriptions-item :label="$t('user.user')">
+        <el-descriptions-item :label="$t('user.details.user')">
           <UserInfo :size="24" name="Александра Латыпова" />
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.birthDate')">
-          19.04.1980 (45 {{ $t("date.year") }})
+        <el-descriptions-item :label="$t('user.details.birthDate')">
+          19.04.1980 (45 {{ $t("common.date.year") }})
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.gender')">
-          {{ $t("user.female") }}
+        <el-descriptions-item :label="$t('user.details.gender')">
+          {{ $t("user.details.female") }}
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.phoneNumber')">
+        <el-descriptions-item :label="$t('user.details.phoneNumber')">
           +998 99 234 23 23
         </el-descriptions-item>
       </el-descriptions>
     </div>
     <div class="bg-[#FAFAFA] rounded-xl p-4">
       <el-descriptions :column="1" label-width="220">
-        <el-descriptions-item :label="$t('appeal.status')">
+        <el-descriptions-item :label="$t('appeals.single.status')">
           <el-tag :class="['custom-tag', 'new']" size="default" round>
             Новый
           </el-tag>
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('appeal.agent')">
+        <el-descriptions-item :label="$t('appeals.single.agent')">
           <CustomSelect v-model="agent" :options="agents" showSearch>
             <template #option="{ option }">
               <UserInfo :src="option.avatar" :size="24" :name="option.name" />
             </template>
           </CustomSelect>
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('appeal.priority')">
+        <el-descriptions-item :label="$t('appeals.single.priority')">
           <CustomSelect v-model="priority" :options="priorities">
             <template #option="{ option }">
               <div class="flex items-center">
@@ -46,7 +46,7 @@
             </template>
           </CustomSelect>
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('appeal.tags')">
+        <el-descriptions-item :label="$t('appeals.single.tags')">
           <CustomSelect
             v-model="tags"
             :options="tagsOptions"
@@ -70,7 +70,7 @@
                   :style="`background-color: ${option.color}`"
                 >
                   {{ option.label }}
-                  <Icon name="local-close"  />
+                  <Icon name="local-close" />
                 </div>
 
                 <el-tooltip
@@ -100,19 +100,19 @@
             </template>
           </CustomSelect>
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('appeal.device')">
+        <el-descriptions-item :label="$t('appeals.single.device')">
           <div class="flex items-center gap-2">
             <Icon name="local-android" />
             Android (Device ID)
           </div>
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('appeal.language')">
+        <el-descriptions-item :label="$t('appeals.single.language')">
           <div class="flex items-center">
             <Icon name="local-flag-ru" class="mr-2 w-5" />
             Русский
           </div>
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('appeal.createdAt')">
+        <el-descriptions-item :label="$t('appeals.single.createdAt')">
           2025-09-15 18:18:59
         </el-descriptions-item>
       </el-descriptions>
@@ -133,7 +133,7 @@
           >
             <p
               v-html="
-                t('appeal.activities.' + activity.type, {
+                t('appeals.single.activities.' + activity.type, {
                   name: activity.agent,
                 })
               "
@@ -176,14 +176,16 @@
 
           <div
             v-html="
-              $t('appeal.activities.' + activity.type, {
+              $t('appeals.single.activities.' + activity.type, {
                 ...(activity.agent && { name: activity.agent }),
                 ...(activity.client && { client: activity.client }),
                 ...(activity.priority && {
-                  priority: $t('appeal.priorities.' + activity.priority),
+                  priority: $t(
+                    'appeals.single.priorities.' + activity.priority
+                  ),
                 }),
                 ...(activity.status && {
-                  status: $t('appeal.statuses.' + activity.status),
+                  status: $t('appeals.single.statuses.' + activity.status),
                 }),
               })
             "
@@ -221,22 +223,22 @@ const agents = [
 
 const priorities = [
   {
-    label: t("appeal.priorities.urgent"),
+    label: t("appeals.single.priorities.urgent"),
     value: "urgent",
     iconColor: "#C62A2F",
   },
   {
-    label: t("appeal.priorities.high"),
+    label: t("appeals.single.priorities.high"),
     value: "high",
     iconColor: "#FFC53D",
   },
   {
-    label: t("appeal.priorities.normal"),
+    label: t("appeals.single.priorities.normal"),
     value: "normal",
     iconColor: "#3E63DD",
   },
   {
-    label: t("appeal.priorities.low"),
+    label: t("appeals.single.priorities.low"),
     value: "low",
     iconColor: "#BBBBBB",
   },

@@ -6,19 +6,19 @@
         class="flex items-center gap-4 text-xl"
       >
         <Icon name="local-back-arrow" />
-        {{ $t("appeal.back") }}
+        {{ $t("appeals.single.back") }}
       </router-link>
     </div>
     <div class="flex-1 flex gap-4 overflow-hidden">
       <div
         class="flex flex-col w-2/3 bg-white rounded-2xl !p-4 overflow-hidden"
       >
-        <h3 class="text-xl mb-5">{{ $t("appeal.ticket") }} #1234</h3>
+        <h3 class="text-xl mb-5">{{ $t("appeals.single.ticket") }} #1234</h3>
         <el-tabs class="grow overflow-hidden" v-model="activeTab">
           <el-tab-pane class="overflow-hidden h-full" name="information">
             <template #label>
               <span class="custom-tabs-label">
-                <span>{{ $t("appeal.tabs.information") }}</span>
+                <span>{{ $t("appeals.single.tabs.information") }}</span>
               </span>
             </template>
             <Information class="overflow-auto h-full" />
@@ -26,7 +26,7 @@
           <el-tab-pane class="overflow-hidden h-full" name="appealHistory">
             <template #label>
               <span class="custom-tabs-label">
-                <span>{{ $t("appeal.tabs.appealHistory") }}</span>
+                <span>{{ $t("appeals.single.tabs.appealHistory") }}</span>
               </span>
             </template>
             <History class="overflow-auto h-full" />
@@ -34,7 +34,7 @@
           <el-tab-pane class="overflow-hidden h-full" name="medCard">
             <template #label>
               <span class="custom-tabs-label">
-                <span>{{ $t("appeal.tabs.medCard") }}</span>
+                <span>{{ $t("appeals.single.tabs.medCard") }}</span>
               </span>
             </template>
             <MedCard class="overflow-auto h-full" />
@@ -42,7 +42,7 @@
           <el-tab-pane class="overflow-hidden h-full" name="activities">
             <template #label>
               <span class="custom-tabs-label">
-                <span>{{ $t("appeal.tabs.activities") }}</span>
+                <span>{{ $t("appeals.single.tabs.activities") }}</span>
               </span>
             </template>
             <Activities class="overflow-auto h-full" />

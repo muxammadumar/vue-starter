@@ -36,6 +36,10 @@ import { useAuthStore } from "@/store/auth";
 
 const routes: RouteRecordRaw[] = [
   {
+    path: "/",
+    redirect: "/support",
+  },
+  {
     path: "/auth",
     name: "authLayout",
     component: AuthLayout,

@@ -9,20 +9,20 @@
   >
     <template #header>
       <p class="text-2xl font-medium mb-2">
-        {{ $t("profile.logOut") }}
+        {{ $t("user.profile.logOut") }}
       </p>
     </template>
 
     <div class="flex justify-center">
       <el-button class="!h-12 w-1/2" size="large" @click="emit('close')">{{
-        $t("button.cancel")
+        $t("common.button.cancel")
       }}</el-button>
       <el-button
         class="!h-12 w-1/2"
         size="large"
         type="primary"
         @click="logout()"
-        >{{ $t("profile.logOut") }}</el-button
+        >{{ $t("user.profile.logOut") }}</el-button
       >
     </div>
   </el-dialog>

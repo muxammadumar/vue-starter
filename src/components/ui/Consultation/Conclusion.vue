@@ -363,7 +363,7 @@
       </el-collapse-item>
     </el-collapse>
     <el-button class="w-full !py-[23px]" type="primary" size="large">
-      {{ $t("consultation.finish") }}
+      {{ $t("operator.consultation.finish") }}
     </el-button>
   </el-form>
 </template>

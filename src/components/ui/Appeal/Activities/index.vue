@@ -52,8 +52,8 @@
           <Icon name="local-link-arrow" />
         </div>
         <div class="mb-4">
-          {{ $t("user." + symptom.gender) }}, {{ symptom.age }}
-          {{ $t("date.year") }} -
+          {{ $t("user.details." + symptom.gender) }}, {{ symptom.age }}
+          {{ $t("common.date.year") }} -
           <span class="text-[#E93544]">{{ symptom.symptoms.join(", ") }}</span>
         </div>
         <p class="text-[#A3A3A3] text-sm">{{ symptom.date }}</p>

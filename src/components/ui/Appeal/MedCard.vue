@@ -3,57 +3,57 @@
     <div class="bg-[#FAFAFA] rounded-xl p-4">
       <UserInfo src="" name="Александра Николаева" class="mb-6" />
       <el-descriptions :column="1" label-width="260">
-        <el-descriptions-item :label="$t('user.birthDate')">
-          19.04.1980 (45 {{ $t("date.year") }})
+        <el-descriptions-item :label="$t('user.details.birthDate')">
+          19.04.1980 (45 {{ $t("common.date.year") }})
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.gender')">
-          {{ $t("user.female") }}
+        <el-descriptions-item :label="$t('user.details.gender')">
+          {{ $t("user.details.female") }}
         </el-descriptions-item>
       </el-descriptions>
     </div>
     <div class="bg-[#FAFAFA] rounded-xl p-4">
       <el-descriptions :column="1" label-width="260">
-        <el-descriptions-item :label="$t('user.height')">
-          175 {{ $t("user.sm") }}
+        <el-descriptions-item :label="$t('user.details.height')">
+          175 {{ $t("user.details.sm") }}
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.weight')">
-          65 {{ $t("user.kg") }}
+        <el-descriptions-item :label="$t('user.details.weight')">
+          65 {{ $t("user.details.kg") }}
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.bmi')">
+        <el-descriptions-item :label="$t('user.details.bmi')">
           1.2
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.recentWeightChange')">
+        <el-descriptions-item :label="$t('user.details.recentWeightChange')">
           1.2
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.smoking')">
-          {{ $t("user.doesntSmoke") }}
+        <el-descriptions-item :label="$t('user.details.smoking')">
+          {{ $t("user.details.doesntSmoke") }}
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.alcohol')">
-          {{ $t("user.doesntDrink") }}
+        <el-descriptions-item :label="$t('user.details.alcohol')">
+          {{ $t("user.details.doesntDrink") }}
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.profession')">
+        <el-descriptions-item :label="$t('user.details.profession')">
           <p class="text-[#909399]">
-            {{ $t("user.notSpecified") }}
+            {{ $t("user.details.notSpecified") }}
           </p>
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.medicalAccessibility')">
+        <el-descriptions-item :label="$t('user.details.medicalAccessibility')">
           Ташкент
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.physicalActivity')">
-          {{ $t("user.running") }}
+        <el-descriptions-item :label="$t('user.details.physicalActivity')">
+          {{ $t("user.details.running") }}
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.avarageSleepLength')">
-          7 {{ $t("user.hours") }}
+        <el-descriptions-item :label="$t('user.details.avarageSleepLength')">
+          7 {{ $t("user.details.hours") }}
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('user.diet')">
-          {{ $t("user.sugar") }}
+        <el-descriptions-item :label="$t('user.details.diet')">
+          {{ $t("user.details.sugar") }}
         </el-descriptions-item>
       </el-descriptions>
     </div>
     <div class="bg-[#FAFAFA] rounded-xl p-4">
       <el-descriptions :column="1">
         <el-descriptions-item
-          :label="$t('user.chronicDiseases')"
+          :label="$t('user.details.chronicDiseases')"
           label-class-name="!w-[260px] !min-w-[260px]"
         >
           <div class="flex items-center flex-wrap gap-2">
@@ -67,7 +67,7 @@
           </div>
         </el-descriptions-item>
         <el-descriptions-item
-          :label="$t('user.surgeries')"
+          :label="$t('user.details.surgeries')"
           label-class-name="!w-[260px] !min-w-[260px]"
         >
           <div class="flex items-center flex-wrap gap-2">
@@ -81,7 +81,7 @@
           </div>
         </el-descriptions-item>
         <el-descriptions-item
-          :label="$t('user.surgeries')"
+          :label="$t('user.details.surgeries')"
           label-class-name="!w-[260px] !min-w-[260px]"
         >
           <div class="flex items-center flex-wrap gap-2">
@@ -95,7 +95,7 @@
           </div>
         </el-descriptions-item>
         <el-descriptions-item
-          :label="$t('user.allergies')"
+          :label="$t('user.details.allergies')"
           label-class-name="!w-[260px] !min-w-[260px]"
         >
           <div class="flex items-center flex-wrap gap-2">
@@ -109,7 +109,7 @@
           </div>
         </el-descriptions-item>
         <el-descriptions-item
-          :label="$t('user.vaccines')"
+          :label="$t('user.details.vaccines')"
           label-class-name="!w-[260px] !min-w-[260px]"
         >
           <div class="flex items-center flex-wrap gap-2">
@@ -123,7 +123,7 @@
           </div>
         </el-descriptions-item>
         <el-descriptions-item
-          :label="$t('user.familyHistory')"
+          :label="$t('user.details.familyHistory')"
           label-class-name="!w-[260px] !min-w-[260px]"
         >
           <div class="flex items-center flex-wrap gap-2">

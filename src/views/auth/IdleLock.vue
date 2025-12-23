@@ -43,13 +43,13 @@
       </el-form-item>
 
       <el-button @click="unlock" type="primary" class="w-full mb-4">{{
-        t("button.unblock")
+        t("common.button.unblock")
       }}</el-button>
       <router-link
         :to="{ name: 'ForgotPassword' }"
         class="w-full block text-center"
       >
-        <el-link>{{ $t("link.forgotPassword") }}</el-link>
+        <el-link>{{ $t("common.link.forgotPassword") }}</el-link>
       </router-link>
     </el-form>
   </div>

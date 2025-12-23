@@ -3,9 +3,9 @@
     <div
       class="bg-white p-4 rounded-2xl flex items-center justify-between mb-4"
     >
-      <h1 class="heading-2">{{ $t("profile.title") }}</h1>
+      <h1 class="heading-2">{{ $t("user.profile.title") }}</h1>
       <el-button @click="logOut()" type="danger" plain>
-        {{ $t("profile.logOut") }}
+        {{ $t("user.profile.logOut") }}
       </el-button>
     </div>
     <div class="grow bg-white rounded-2xl p-4">
@@ -32,7 +32,7 @@
         <el-tab-pane class="overflow-hidden h-full" name="information">
           <template #label>
             <span class="custom-tabs-label">
-              <span>{{ $t("profile.tabs.information") }}</span>
+              <span>{{ $t("user.profile.tabs.information") }}</span>
             </span>
           </template>
           <Information />

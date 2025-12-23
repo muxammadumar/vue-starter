@@ -1,0 +1,22 @@
+{
+  "status": {
+    "online": "Active",
+    "offline": "Inactive",
+    "on_break": "On break"
+  },
+  "consultation": {
+    "acceptConsultation": "Start accepting consultations",
+    "acceptConsultationDesc": "Change your status to “Online” to become available for consultations",
+    "goOnline": "Go Online",
+    "searching": "Finding a patient for you...",
+    "searchingDesc": "Please wait, we are preparing to start a consultation and a patient will be assigned to you shortly",
+    "breakDesc": "You have 10 minutes for a break. Please go online as soon as you return",
+    "breakEndingSoon": "Your break is ending soon. We will switch your status to “Offline” when the time runs out",
+    "finish": "Finish",
+    "tabs": {
+      "conclusion": "Consultation conclusion",
+      "history": "Consultation history",
+      "symptomHistory": "Symptom check history"
+    }
+  }
+}

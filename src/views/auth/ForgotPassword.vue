@@ -30,7 +30,7 @@
           @click="submitForm"
           type="primary"
           class="w-full"
-          >{{ t("button.next") }}</el-button
+          >{{ t("common.button.next") }}</el-button
         >
       </el-form>
     </div>
@@ -51,7 +51,7 @@
       >
         <el-button class="w-full flex items-center">
           <Icon name="local-gmail" size="16" class="mr-2" />
-          {{ $t("button.gmail") }}</el-button
+          {{ $t("common.button.gmail") }}</el-button
         >
       </a>
       <a
@@ -61,11 +61,11 @@
       >
         <el-button class="w-full flex items-center"
           ><Icon name="local-outlook" size="16" class="mr-2" />
-          {{ $t("button.outlook") }}</el-button
+          {{ $t("common.button.outlook") }}</el-button
         >
       </a>
       <div @click="submitForm('resend')" class="text-center block">
-        <el-link> {{ $t("link.resend") }} </el-link>
+        <el-link> {{ $t("common.link.resend") }} </el-link>
       </div>
     </div>
   </div>

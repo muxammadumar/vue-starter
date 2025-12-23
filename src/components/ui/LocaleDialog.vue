@@ -9,7 +9,7 @@
   >
     <template #header>
       <p class="text-2xl font-medium mb-2">
-        {{ $t("settings.general.language") }}
+        {{ $t("user.settings.general.language") }}
       </p>
     </template>
     <el-radio-group
@@ -38,14 +38,14 @@
     </el-radio-group>
     <div class="flex justify-center">
       <el-button class="!h-12 w-1/2" size="large" @click="emit('close')">{{
-        $t("button.cancel")
+        $t("common.button.cancel")
       }}</el-button>
       <el-button
         class="!h-12 w-1/2"
         size="large"
         type="primary"
         @click="saveLocale()"
-        >{{ $t("button.save") }}</el-button
+        >{{ $t("common.button.save") }}</el-button
       >
     </div>
   </el-dialog>

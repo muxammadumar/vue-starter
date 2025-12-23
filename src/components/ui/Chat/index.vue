@@ -118,9 +118,9 @@ function formatDateBadge(dateString: string) {
   const yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);
 
-  if (msgDate.toDateString() === today.toDateString()) return t("date.today");
+  if (msgDate.toDateString() === today.toDateString()) return t("common.date.today");
   if (msgDate.toDateString() === yesterday.toDateString())
-    return t("date.yesterday");
+    return t("common.date.yesterday");
   return msgDate.toLocaleDateString("ru-RU", {
     day: "numeric",
     month: "short",

@@ -9,7 +9,7 @@
           'text-[#909399]': !showOptions,
         }"
       >
-        {{ $t("appeal.notAssigned") }}
+        {{ $t("appeals.single.notAssigned") }}
       </div>
 
       <div v-else class="flex flex-wrap gap-1 py-1 px-2">
@@ -43,7 +43,7 @@
           v-if="showSearch"
           v-model="searchInput"
           class="responsive-input sticky top-0 bg-white z-10 mb-2"
-          :placeholder="$t('filter.search.placeholder')"
+          :placeholder="$t('common.filter.search.placeholder')"
           :suffix-icon="Search"
         />
         <el-empty

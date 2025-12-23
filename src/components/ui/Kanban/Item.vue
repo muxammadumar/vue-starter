@@ -6,7 +6,7 @@
     class="bg-[#FAFAFA] p-3 rounded-xl relative group cursor-pointer"
   >
     <p class="text-[#171717] font-medium mb-3 text-base">
-      {{ $t("appeals.ticket") + " #" + appeal.number }}
+      {{ $t("appeals.list.ticket") + " #" + appeal.number }}
     </p>
     <div class="flex items-center justify-between mb-2">
       <p class="text-sm text-[#909399] mb-2">
@@ -29,7 +29,7 @@
     </div>
     <div v-else class="flex w-full">
       <p class="text-[#909399] text-sm group-hover:hidden transition-all leading-8">
-        {{ $t("appeals.unassigned") }}
+        {{ $t("appeals.list.unassigned") }}
       </p>
 
       <el-button
@@ -38,7 +38,7 @@
         size="default"
         class="w-full !hidden group-hover:!block transition-all"
       >
-        {{ $t("button.assignToMe") }}
+        {{ $t("common.button.assignToMe") }}
       </el-button>
     </div>
   </div>

@@ -48,15 +48,15 @@ const activeName = computed(() => route.meta.activeMenu);
 
 const menu = computed(() => [
   {
-    title: t("menu.activeConsultation"),
+    title: t("common.menu.activeConsultation"),
     name: "ActiveConsultation",
   },
   {
-    title: t("menu.consultationHistory"),
+    title: t("common.menu.consultationHistory"),
     name: "ConsultationHistory",
   },
   {
-    title: t("menu.directoryDiseases"),
+    title: t("common.menu.directoryDiseases"),
     name: "DirectoryDiseases",
   },
 ]);

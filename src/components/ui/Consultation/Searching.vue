@@ -5,10 +5,10 @@
     <div class="flex flex-col items-center text-center max-w-[400px]">
       <img src="@/assets/images/lupe.png" alt="lupe" class="w-30 mb-6" />
       <h2 class="text-2xl font-medium mb-3 text-[#171717]">
-        {{ $t("consultation.searching") }}
+        {{ $t("operator.consultation.searching") }}
       </h2>
       <p class="text-base text-[#606266] mb-6">
-        {{ $t("consultation.searchingDesc") }}
+        {{ $t("operator.consultation.searchingDesc") }}
       </p>
     </div>
   </div>

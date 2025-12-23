@@ -15,14 +15,14 @@
         :class="remainingTime <= 120 ? 'text-red-500' : 'text-[#606266]'"
       >
         <template v-if="remainingTime <= 120">
-          {{ $t("consultation.breakEndingSoon") }}
+          {{ $t("operator.consultation.breakEndingSoon") }}
         </template>
         <template v-else>
-          {{ $t("consultation.breakDesc") }}
+          {{ $t("operator.consultation.breakDesc") }}
         </template>
       </p>
       <el-button class="w-80 !py-[23px]" type="primary" size="large">
-        {{ $t("consultation.goOnline") }}
+        {{ $t("operator.consultation.goOnline") }}
       </el-button>
     </div>
   </div>

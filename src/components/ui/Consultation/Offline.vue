@@ -9,13 +9,13 @@
         class="w-30 mb-6"
       />
       <h2 class="text-2xl font-medium mb-3 text-[#171717]">
-        {{ $t("consultation.acceptConsultation") }}
+        {{ $t("operator.consultation.acceptConsultation") }}
       </h2>
       <p class="text-base text-[#606266] mb-6">
-        {{ $t("consultation.acceptConsultationDesc") }}
+        {{ $t("operator.consultation.acceptConsultationDesc") }}
       </p>
       <el-button class="w-80 !py-[23px]" type="primary" size="large">
-        {{ $t("consultation.goOnline") }}
+        {{ $t("operator.consultation.goOnline") }}
       </el-button>
     </div>
   </div>
