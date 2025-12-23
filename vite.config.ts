@@ -18,7 +18,7 @@ export default defineConfig({
     }),
   ],
   server: {
-    allowedHosts: ["admin.caupuls.uz"],
+    allowedHosts: ["admin.caupuls.uz", ".trycloudflare.com"],
   },
   resolve: {
     alias: {

@@ -11,7 +11,7 @@
         <p class="paragraph-3">Support panel</p>
       </div>
     </div>
-    <div class="grow w-full p-5">
+    <div class="grow w-full p-5" id="sidebar">
       <el-menu
         :default-active="activeName"
         class="h-full border-b border-[#EBEBEB] pb-4"
@@ -26,7 +26,7 @@
             <Icon name="local-bell" size="20" class="mr-2" />
             <template #title
               ><p class="paragraph-2">
-                {{ t("menu.notifications") }}
+                {{ t("common.menu.notifications") }}
               </p></template
             >
           </el-menu-item>
@@ -90,17 +90,17 @@ const user = computed(() => authStore.user);
 
 const menu = computed(() => [
   {
-    title: t("menu.reviews"),
+    title: t("common.menu.reviews"),
     icon: "local-chat",
     name: "AppealsList",
   },
   {
-    title: t("menu.agents"),
+    title: t("common.menu.agents"),
     icon: "local-user",
     name: "AgentsList",
   },
   {
-    title: t("menu.settings"),
+    title: t("common.menu.settings"),
     icon: "local-settings",
     name: "Settings",
   },

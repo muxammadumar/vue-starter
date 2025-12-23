@@ -8,7 +8,7 @@
   >
     <template #header>
       <p class="text-xl text-left font-normal">
-        {{ $t("changePasswordDialog.title") }}
+        {{ $t("auth.changePasswordDialog.title") }}
       </p>
     </template>
 
@@ -110,7 +110,7 @@
       </ul>
       <div class="flex justify-center gap-4 mt-6">
         <el-button class="!h-12 w-1/2" size="large" @click="emit('close')">
-          {{ $t("button.cancel") }}
+          {{ $t("common.button.cancel") }}
         </el-button>
         <el-button
           class="!h-12 w-1/2"
@@ -119,7 +119,7 @@
           :disabled="!isFormValid"
           @click="handleSubmit"
         >
-          {{ $t("button.save") }}
+          {{ $t("common.button.save") }}
         </el-button>
       </div>
     </el-form>

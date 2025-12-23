@@ -8,14 +8,14 @@
       >
         <div class="flex items-center justify-between mb-3">
           <p>
-            {{ $t("appeal.ticket") + " #" + item.number }}
+            {{ $t("appeals.single.ticket") + " #" + item.number }}
           </p>
           <div
             class="opacity-50 flex items-center gap-1 bg-white rounded-lg px-1.5 py-0.5"
           >
             <Icon name="local-flag" size="12" :color="item.priorityColor" />
             <span class="text-xs leading-normal font-normal">
-              {{ $t("appeal.priorities." + item.priority) }}
+              {{ $t("appeals.single.priorities." + item.priority) }}
             </span>
           </div>
         </div>

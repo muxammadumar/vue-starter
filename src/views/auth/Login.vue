@@ -1,6 +1,6 @@
 <template>
   <div class="bg-white p-6 rounded-xl w-[480px]">
-    <h2 class="heading-2 mb-4 text-center">{{ $t("login.title") }}</h2>
+    <h2 class="heading-2 mb-4 text-center">{{ $t("auth.login.title") }}</h2>
 
     <el-alert
       v-if="error"
@@ -50,14 +50,14 @@
         :disabled="loading"
         @click="handleLogin"
       >
-        {{ $t("button.login") }}
+        {{ $t("common.button.login") }}
       </el-button>
 
       <router-link
         :to="{ name: 'ForgotPassword' }"
         class="w-full block text-center"
       >
-        <el-link>{{ $t("link.forgotPassword") }}</el-link>
+        <el-link>{{ $t("common.link.forgotPassword") }}</el-link>
       </router-link>
     </el-form>
   </div>

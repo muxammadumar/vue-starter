@@ -28,7 +28,7 @@ const { t } = useI18n();
 
 const columns = ref<{ title: string; items: IAppeal[]; className: string }[]>([
   {
-    title: t("appeals.new"),
+    title: t("appeals.list.new"),
     items: [
       {
         id: 2,
@@ -46,7 +46,7 @@ const columns = ref<{ title: string; items: IAppeal[]; className: string }[]>([
     className: "new",
   },
   {
-    title: t("appeals.inProgress"),
+    title: t("appeals.list.inProgress"),
     items: [
       {
         id: 1,
@@ -65,7 +65,7 @@ const columns = ref<{ title: string; items: IAppeal[]; className: string }[]>([
   },
 
   {
-    title: t("appeals.closed"),
+    title: t("appeals.list.closed"),
     items: [
       {
         id: 3,

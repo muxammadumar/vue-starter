@@ -1,5 +1,5 @@
 <template>
-  <div class="grow flex flex-col w-full bg-white rounded-2xl p-4">
+  <div class="grow flex flex-col w-full bg-white rounded-2xl p-4 h-full">
     <slot name="header">
       <UserInfo src="" size="56" name="Александра" class="gap-3 mb-3" />
     </slot>
@@ -19,7 +19,7 @@
       <Input />
       <!-- <AssignToMe /> -->
     </div>
-    <Rate v-if="!hideRating" />
+    <!-- <Rate v-if="!hideRating" /> -->
   </div>
 </template>
 
@@ -118,9 +118,9 @@ function formatDateBadge(dateString: string) {
   const yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);
 
-  if (msgDate.toDateString() === today.toDateString()) return t("date.today");
+  if (msgDate.toDateString() === today.toDateString()) return t("common.date.today");
   if (msgDate.toDateString() === yesterday.toDateString())
-    return t("date.yesterday");
+    return t("common.date.yesterday");
   return msgDate.toLocaleDateString("ru-RU", {
     day: "numeric",
     month: "short",

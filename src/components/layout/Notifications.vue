@@ -4,12 +4,12 @@
     class="w-110 absolute top-5 left-[calc(100%+20px)] bg-white p-6 pt-8 z-10 h-[calc(100%-40px)] rounded-3xl overflow-hidden nt-shadow"
   >
     <div class="flex items-center justify-between w-full mb-4">
-      <h2 class="text-xl">{{ $t("notifications.title") }}</h2>
+      <h2 class="text-xl">{{ $t("common.notifications.title") }}</h2>
       <div class="flex gap-4">
         <el-tooltip
           class="box-item"
           effect="light"
-          :content="$t('notifications.markAllAsRead')"
+          :content="$t('common.notifications.markAllAsRead')"
           placement="bottom-end"
         >
           <Icon
@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from "vue";
 
 const emit = defineEmits(["close"]);
 const notificationRef = ref<HTMLElement | null>(null);
@@ -46,7 +46,10 @@ const close = () => {
 };
 
 const handleClickOutside = (event: MouseEvent) => {
-  if (notificationRef.value && !notificationRef.value.contains(event.target as Node)) {
+  if (
+    notificationRef.value &&
+    !notificationRef.value.contains(event.target as Node)
+  ) {
     close();
   }
 };
@@ -54,12 +57,12 @@ const handleClickOutside = (event: MouseEvent) => {
 onMounted(() => {
   // Add a small delay to prevent immediate closing if the notification was just opened
   setTimeout(() => {
-    document.addEventListener('click', handleClickOutside);
+    document.addEventListener("click", handleClickOutside);
   }, 100);
 });
 
 onBeforeUnmount(() => {
-  document.removeEventListener('click', handleClickOutside);
+  document.removeEventListener("click", handleClickOutside);
 });
 </script>
 

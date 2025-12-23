@@ -9,7 +9,7 @@
     </div>
     <div class="px-5 py-4">
       <el-button type="primary" class="w-full" @click="assignToMe">
-        {{ $t("button.assignToMe") }}
+        {{ $t("common.button.assignToMe") }}
       </el-button>
     </div>
   </div>

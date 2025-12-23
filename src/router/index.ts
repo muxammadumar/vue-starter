@@ -5,23 +5,20 @@ import {
 } from "vue-router";
 
 import AuthLayout from "@/layout/auth.vue";
-import DefaultLayout from "@/layout/default.vue";
+import SupportLayout from "@/layout/support.vue";
+import OperatorLayout from "@/layout/operator.vue";
 
 import LoginView from "@/views/auth/Login.vue";
 import IdleLockView from "@/views/auth/IdleLock.vue";
 import ForgotPasswordView from "@/views/auth/ForgotPassword.vue";
 import ChangePasswordView from "@/views/auth/ChangePassword.vue";
 
-// import Dashboard from "@/views/Dashboard.vue";
-
 import AppealsList from "@/views/support/appeal/List.vue";
 import AppealSingle from "@/views/support/appeal/Single.vue";
-
 import AgentsList from "@/views/support/Agents.vue";
 
-// import ConsultationList from "@/views/Consultation.vue";
-
-// import MedicalContentList from "@/views/MedicalContent.vue";
+import ActiveConsultation from "@/views/operator/Consultation.vue";
+import ConsultationHistory from "@/views/operator/ConsultationHistory.vue";
 
 import Settings from "@/views/Settings.vue";
 import Profile from "@/views/Profile.vue";
@@ -39,9 +36,14 @@ import { useAuthStore } from "@/store/auth";
 
 const routes: RouteRecordRaw[] = [
   {
+    path: "/",
+    redirect: "/support",
+  },
+  {
     path: "/auth",
     name: "authLayout",
     component: AuthLayout,
+    redirect: "/auth/login",
     children: [
       {
         path: "login",
@@ -70,23 +72,16 @@ const routes: RouteRecordRaw[] = [
     ],
   },
   {
-    path: "/",
-    name: "defaultLayout",
-    component: DefaultLayout,
+    path: "/support",
+    name: "supportLayout",
+    component: SupportLayout,
+    redirect: "/support/appeals",
     meta: {
       middleware: [authMiddleware, idleLockMiddleware],
     },
     children: [
-      // {
-      //   path: "/",
-      //   name: "Dashboard",
-      //   component: Dashboard,
-      //   meta: {
-      //     activeMenu: "Dashboard",
-      //   },
-      // },
       {
-        path: "/appeals",
+        path: "appeals",
         name: "AppealsList",
         component: AppealsList,
         meta: {
@@ -94,7 +89,7 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        path: "/appeals/:appealId",
+        path: "appeals/:appealId",
         name: "AppealSingle",
         component: AppealSingle,
         meta: {
@@ -102,31 +97,16 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        path: "/agents",
+        path: "agents",
         name: "AgentsList",
         component: AgentsList,
         meta: {
           activeMenu: "AgentsList",
         },
       },
-      // {
-      //   path: "/consultations",
-      //   name: "ConsultationList",
-      //   component: ConsultationList,
-      //   meta: {
-      //     activeMenu: "ConsultationList",
-      //   },
-      // },
-      // {
-      //   path: "/medical-content",
-      //   name: "MedicalContentList",
-      //   component: MedicalContentList,
-      //   meta: {
-      //     activeMenu: "MedicalContentList",
-      //   },
-      // },
+
       {
-        path: "/settings",
+        path: "settings",
         name: "Settings",
         component: Settings,
         meta: {
@@ -134,12 +114,36 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        path: "/profile",
+        path: "profile",
         name: "Profile",
         component: Profile,
-        // meta: {
-        //   activeMenu: "Settings",
-        // },
+      },
+    ],
+  },
+  {
+    path: "/operator",
+    name: "operatorLayout",
+    component: OperatorLayout,
+    meta: {
+      middleware: [authMiddleware, idleLockMiddleware],
+    },
+    redirect: "/operator/active-consultation",
+    children: [
+      {
+        path: "active-consultation",
+        name: "ActiveConsultation",
+        component: ActiveConsultation,
+        meta: {
+          activeMenu: "ActiveConsultation",
+        },
+      },
+      {
+        path: "consultation-history",
+        name: "ConsultationHistory",
+        component: ConsultationHistory,
+        meta: {
+          activeMenu: "ConsultationHistory",
+        },
       },
     ],
   },

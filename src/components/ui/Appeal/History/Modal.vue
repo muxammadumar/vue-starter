@@ -22,7 +22,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import Information from "../Information.vue";
-import Chat from "../Chat/index.vue";
+import Chat from "@/components/ui/Chat/index.vue";
 
 const props = defineProps({
   open: {

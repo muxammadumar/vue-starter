@@ -1,14 +1,14 @@
 <template>
   <div class="h-full w-full flex flex-col space-y-4">
     <div class="bg-white rounded-2xl p-4 flex items-center justify-between">
-      <h2 class="text-2xl font-medium">{{ $t("settings.title") }}</h2>
+      <h2 class="text-2xl font-medium">{{ $t("user.settings.title") }}</h2>
       <el-button @click="logout()" class="square">
         <Icon name="local-notification" size="20" />
       </el-button>
     </div>
     <div class="bg-white rounded-2xl p-6">
       <h3 class="text-2xl font-medium mb-4">
-        {{ $t("settings.general.title") }}
+        {{ $t("user.settings.general.title") }}
       </h3>
       <div
         @click="showLocaleDialog = true"
@@ -16,7 +16,7 @@
       >
         <div>
           <h3 class="text-xl font-medium mb-2 text-[#303133]">
-            {{ $t("settings.general.language") }}
+            {{ $t("user.settings.general.language") }}
           </h3>
           <p class="text-[#909399] text-base">
             {{ localeText }}
@@ -27,17 +27,17 @@
     </div>
     <div class="bg-white rounded-2xl p-6">
       <h3 class="text-2xl font-medium mb-4">
-        {{ $t("settings.notifications.title") }}
+        {{ $t("user.settings.notifications.title") }}
       </h3>
       <div
         class="bg-[#F7F7F7] rounded-2xl p-4 flex items-center justify-between mb-3"
       >
         <div>
           <h3 class="text-xl font-medium mb-2 text-[#303133]">
-            {{ $t("settings.notifications.newAppeal.title") }}
+            {{ $t("user.settings.notifications.newAppeal.title") }}
           </h3>
           <p class="text-[#909399] text-base">
-            {{ $t("settings.notifications.newAppeal.description") }}
+            {{ $t("user.settings.notifications.newAppeal.description") }}
           </p>
         </div>
         <el-switch v-model="newAppeal" size="default" />
@@ -47,10 +47,10 @@
       >
         <div>
           <h3 class="text-xl font-medium mb-2 text-[#303133]">
-            {{ $t("settings.notifications.newMessage.title") }}
+            {{ $t("user.settings.notifications.newMessage.title") }}
           </h3>
           <p class="text-[#909399] text-base">
-            {{ $t("settings.notifications.newMessage.description") }}
+            {{ $t("user.settings.notifications.newMessage.description") }}
           </p>
         </div>
         <el-switch v-model="newMessage" size="default" />
@@ -60,10 +60,10 @@
       >
         <div>
           <h3 class="text-xl font-medium mb-2 text-[#303133]">
-            {{ $t("settings.notifications.sound.title") }}
+            {{ $t("user.settings.notifications.sound.title") }}
           </h3>
           <p class="text-[#909399] text-base">
-            {{ $t("settings.notifications.sound.description") }}
+            {{ $t("user.settings.notifications.sound.description") }}
           </p>
         </div>
         <el-switch v-model="sound" size="default" />
@@ -71,7 +71,7 @@
     </div>
     <div class="bg-white rounded-2xl p-6">
       <h3 class="text-2xl font-medium mb-4">
-        {{ $t("settings.security.title") }}
+        {{ $t("user.settings.security.title") }}
       </h3>
       <div
         class="bg-[#F7F7F7] rounded-2xl p-4 flex items-center justify-between cursor-pointer"
@@ -79,10 +79,10 @@
       >
         <div>
           <h3 class="text-xl font-medium mb-2 text-[#303133]">
-            {{ $t("settings.security.password.title") }}
+            {{ $t("user.settings.security.password.title") }}
           </h3>
           <p class="text-[#909399] text-base">
-            {{ $t("settings.security.password.description") }}
+            {{ $t("user.settings.security.password.description") }}
           </p>
         </div>
         <Icon name="local-arrow-right" size="24" />

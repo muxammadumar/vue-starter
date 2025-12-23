@@ -94,7 +94,7 @@
         @click="handleSubmit"
         :disabled="!isFormValid"
       >
-        {{ $t("button.next") }}
+        {{ $t("common.button.next") }}
       </el-button>
     </el-form>
   </div>
