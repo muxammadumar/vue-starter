@@ -19,14 +19,14 @@
 </template>
 
 <script setup lang="ts">
-import type { IAppeal } from "@/types";
+import type { IAppeal, IKanbanColumn } from "@/types";
 import { useI18n } from "vue-i18n";
 import { ref } from "vue";
 import Column from "./Column.vue";
 
 const { t } = useI18n();
 
-const columns = ref<{ title: string; items: IAppeal[]; className: string }[]>([
+const columns = ref<IKanbanColumn[]>([
   {
     title: t("appeals.list.new"),
     items: [

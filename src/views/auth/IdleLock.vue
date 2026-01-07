@@ -1,7 +1,7 @@
 <template>
   <div class="bg-white p-6 rounded-xl w-[480px]">
-    <h2 class="heading-2 mb-2 text-center">{{ $t("idleLock.title") }}</h2>
-    <p class="paragraph-1 mb-4 text-center">{{ $t("idleLock.description") }}</p>
+    <h2 class="heading-2 mb-2 text-center">{{ $t("auth.idleLock.title") }}</h2>
+    <p class="paragraph-1 mb-4 text-center">{{ $t("auth.idleLock.description") }}</p>
     <el-alert
       v-if="error"
       :title="error"

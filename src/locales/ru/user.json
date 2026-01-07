@@ -45,7 +45,7 @@
       "information": "Информация"
     }
   },
-  "details": {
+  "user": {
     "user": "Пользователь",
     "birthDate": "Дата рождения",
     "gender": "Пол",

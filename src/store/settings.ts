@@ -1,9 +1,6 @@
 import { defineStore } from "pinia";
 import Cookies from "js-cookie";
-
-interface ISettingsState {
-  locale: string;
-}
+import type { ISettingsState } from "@/types";
 
 export const useSettingsStore = defineStore("settings", {
   state: (): ISettingsState => ({

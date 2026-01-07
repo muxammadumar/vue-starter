@@ -38,14 +38,9 @@
 import KanbanWrapper from "@/components/ui/Kanban/Wrapper.vue";
 import { ref } from "vue";
 import { Search } from "@element-plus/icons-vue";
+import type { IAppealFilter } from "@/types";
 
-interface IFilter {
-  search: string;
-  agent: number | "all";
-  status: string;
-}
-
-const filter = ref<IFilter>({
+const filter = ref<IAppealFilter>({
   search: "",
   agent: "all",
   status: "newest",

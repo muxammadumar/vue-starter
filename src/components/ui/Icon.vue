@@ -25,14 +25,9 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent } from "vue";
 import * as ElIcons from "@element-plus/icons-vue";
+import type { IIconProps } from "@/types";
 
-interface Props {
-  name: string;
-  color?: string;
-  size?: number | string;
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<IIconProps>(), {
   color: "currentColor",
   size: 20,
 });

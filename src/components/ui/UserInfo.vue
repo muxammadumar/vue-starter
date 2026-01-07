@@ -16,15 +16,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import Icon from "@/components/ui/Icon.vue";
+import type { IUserInfoProps } from "@/types";
 
-interface Props {
-  src?: string;
-  size?: number | "small" | "default" | "large";
-  shape?: "circle" | "square";
-  name?: string;
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<IUserInfoProps>(), {
   src: "",
   size: "default",
   shape: "circle",

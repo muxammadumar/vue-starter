@@ -8,15 +8,9 @@ import type {
   IForgotPasswordRequest,
   IChangePasswordRequest,
   IUpdatePasswordRequest,
+  IAuthState,
 } from "@/types";
 import router from "@/router";
-
-interface IAuthState {
-  token: string | null;
-  user: IUser | null;
-  isAuthenticated: boolean;
-  isSessionLocked: boolean;
-}
 
 export const useAuthStore = defineStore("auth", {
   state: (): IAuthState => ({

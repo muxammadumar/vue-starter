@@ -45,7 +45,7 @@
       "information": "Information"
     }
   },
-  "details": {
+  "user": {
     "user": "User",
     "birthDate": "Date of birth",
     "gender": "Gender",

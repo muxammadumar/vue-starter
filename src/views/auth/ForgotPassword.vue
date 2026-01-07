@@ -2,8 +2,8 @@
   <div class="bg-white p-6 rounded-xl w-[480px]">
     <el-button @click="back()" class="square mb-3" :icon="ArrowLeft" />
     <div v-if="!emailSent">
-      <h2 class="heading-2 mb-3">{{ $t("forgotPassword.title") }}</h2>
-      <p class="paragraph-1 mb-4">{{ $t("forgotPassword.description") }}</p>
+      <h2 class="heading-2 mb-3">{{ $t("auth.forgotPassword.title") }}</h2>
+      <p class="paragraph-1 mb-4">{{ $t("auth.forgotPassword.description") }}</p>
       <el-alert
         v-if="error"
         :title="t(`error.${error}`)"
@@ -42,8 +42,8 @@
         class="!mb-3"
         :closable="false"
       /> -->
-      <h2 class="heading-2 mb-3">{{ $t("linkVerification.title") }}</h2>
-      <p class="paragraph-1 mb-4">{{ $t("linkVerification.description") }}</p>
+      <h2 class="heading-2 mb-3">{{ $t("auth.linkVerification.title") }}</h2>
+      <p class="paragraph-1 mb-4">{{ $t("auth.linkVerification.description") }}</p>
       <a
         class="w-full block mb-4"
         href="https://mail.google.com/mail/"

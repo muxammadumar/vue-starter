@@ -50,9 +50,10 @@
 <script setup lang="ts">
 import dayjs from "dayjs";
 import ProgressiveImage from "@/components/ui/ProgressiveImage.vue";
+import type { IMessage } from "@/types";
 
 interface Props {
-  message: any;
+  message: IMessage;
 }
 
 defineProps<Props>();

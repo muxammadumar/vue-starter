@@ -1,6 +1,6 @@
 <template>
   <div class="bg-white p-6 rounded-xl w-[480px]">
-    <h2 class="heading-2 mb-4 text-center">{{ $t("changePassword.title") }}</h2>
+    <h2 class="heading-2 mb-4 text-center">{{ $t("auth.changePassword.title") }}</h2>
     <!-- <el-alert
       :title="t('error.accountBlocked')"
       type="error"

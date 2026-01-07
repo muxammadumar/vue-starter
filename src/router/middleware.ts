@@ -1,5 +1,6 @@
 import type { NavigationGuardNext, RouteLocationNormalized } from "vue-router";
 import type { useAuthStore } from "@/store/auth";
+import type { Middleware } from "@/types";
 
 type AuthStore = ReturnType<typeof useAuthStore>;
 
@@ -8,12 +9,6 @@ let authStore: AuthStore;
 export const initAuthStore = (store: AuthStore) => {
   authStore = store;
 };
-
-export type Middleware = (
-  to: RouteLocationNormalized,
-  from: RouteLocationNormalized,
-  next: NavigationGuardNext
-) => void | Promise<void>;
 
 export const authMiddleware: Middleware = (to, from, next) => {
   const isAuthenticated = authStore.isAuthenticated;
