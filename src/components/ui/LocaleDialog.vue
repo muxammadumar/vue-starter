@@ -54,6 +54,7 @@
 <script setup lang="ts">
 import { useLocale } from "@/composables/useLocale";
 import { computed, ref } from "vue";
+import type { Language } from "@/types";
 
 const props = defineProps({
   open: {
@@ -69,7 +70,7 @@ const visible = computed(() => props.open);
 
 const { locale, setLocale } = useLocale();
 
-const tempLocale = ref(locale.value);
+const tempLocale = ref<Language>(locale.value as Language);
 
 const saveLocale = () => {
   setLocale(tempLocale.value);

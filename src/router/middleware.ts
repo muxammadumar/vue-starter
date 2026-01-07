@@ -2,6 +2,8 @@ import type { NavigationGuardNext, RouteLocationNormalized } from "vue-router";
 import type { useAuthStore } from "@/store/auth";
 import type { Middleware } from "@/types";
 
+export type { Middleware };
+
 type AuthStore = ReturnType<typeof useAuthStore>;
 
 let authStore: AuthStore;
@@ -26,7 +28,7 @@ export const guestMiddleware: Middleware = (to, from, next) => {
   const isAuthenticated = authStore.isAuthenticated;
 
   if (isAuthenticated && to.path.startsWith("/auth")) {
-    return next({ name: "AppealsList", replace: true });
+    return next({ name: "Profile", replace: true });
   }
 
   next();
@@ -37,7 +39,7 @@ export const roleMiddleware = (allowedRoles: string[]): Middleware => {
     const userRole = authStore.user?.role;
 
     if (!userRole || !allowedRoles.includes(userRole)) {
-      next({ name: "AppealsList" });
+      next({ name: "Profile" });
     } else {
       next();
     }
@@ -50,7 +52,7 @@ export const idleLockMiddleware: Middleware = (to, from, next) => {
   if (isLocked && to.name !== "IdleLock") {
     next({ name: "IdleLock" });
   } else if (!isLocked && to.name === "IdleLock") {
-    next({ name: "AppealsList" });
+    next({ name: "Profile" });
   } else {
     next();
   }
@@ -61,7 +63,7 @@ export const permissionMiddleware = (permission: string): Middleware => {
     const role = authStore.user?.role;
 
     if (role !== permission) {
-      next({ name: "AppealsList" });
+      next({ name: "Profile" });
     } else {
       next();
     }

@@ -1,1 +1,0 @@
-<template>Agents list</template>

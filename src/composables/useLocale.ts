@@ -1,5 +1,6 @@
 import { useI18n } from "vue-i18n";
 import { useSettingsStore } from "@/store/settings";
+import type { Language } from "@/types";
 
 export function useLocale() {
   const { locale } = useI18n();
@@ -7,7 +8,7 @@ export function useLocale() {
 
   locale.value = settings.locale;
 
-  const setLocale = (newLocale: string) => {
+  const setLocale = (newLocale: Language) => {
     locale.value = newLocale;
     settings.setLocale(newLocale);
   };

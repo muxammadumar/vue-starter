@@ -90,16 +90,6 @@ const user = computed(() => authStore.user);
 
 const menu = computed(() => [
   {
-    title: t("common.menu.reviews"),
-    icon: "local-chat",
-    name: "AppealsList",
-  },
-  {
-    title: t("common.menu.agents"),
-    icon: "local-user",
-    name: "AgentsList",
-  },
-  {
     title: t("common.menu.settings"),
     icon: "local-settings",
     name: "Settings",

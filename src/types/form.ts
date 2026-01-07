@@ -1,8 +1,1 @@
-export interface IForgotPasswordRequest {
-  email: string;
-}
-
-export interface IChangePasswordRequest {
-  password: string;
-  password_confirmation: string;
-}
+// Form-related types can be added here as needed

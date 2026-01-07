@@ -1,5 +1,4 @@
 import type { IUser } from "./services/auth";
-import type { IAppeal } from "./services/appeals";
 import type { Language } from "./common";
 
 export interface IAuthState {
@@ -7,13 +6,6 @@ export interface IAuthState {
   user: IUser | null;
   isAuthenticated: boolean;
   isSessionLocked: boolean;
-}
-
-export interface IAppealsState {
-  appeals: IAppeal[];
-  currentAppeal: IAppeal | null;
-  loading: boolean;
-  error: string | null;
 }
 
 export interface ISettingsState {
@@ -47,7 +39,6 @@ export interface INotification {
 
 export interface IRootState {
   auth: IAuthState;
-  appeals: IAppealsState;
   settings: ISettingsState;
   notifications: INotificationState;
 }
